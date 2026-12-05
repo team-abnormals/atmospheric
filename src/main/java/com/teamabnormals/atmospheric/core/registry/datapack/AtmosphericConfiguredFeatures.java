@@ -50,231 +50,352 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlac
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
 public class AtmosphericConfiguredFeatures {
-	private static final ConfiguredFeatureKey.Registry KEYS = new ConfiguredFeatureKey.Registry(Atmospheric.MOD_ID);
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD = createKey("rosewood");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_BEES_0002 = createKey("rosewood_bees_0002");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEWOOD_BEES_005 = createKey("rosewood_bees_005");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MORADO = createKey("morado");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MORADO_BEES_0002 = createKey("morado_bees_0002");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MORADO_BEES_005 = createKey("morado_bees_005");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA = createKey("yucca");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA_WITH_FLOWERS = createKey("yucca_with_flowers");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> BABY_YUCCA = createKey("baby_yucca");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> BABY_YUCCA_WITH_FLOWERS = createKey("baby_yucca_with_flowers");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA_BEES_005 = createKey("yucca_bees_005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> YUCCA_BEES_005_WITH_FLOWERS = createKey("yucca_bees_005_with_flowers");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PETRIFIED_YUCCA = createKey("petrified_yucca");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> RED_PETRIFIED_YUCCA = createKey("red_petrified_yucca");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN = createKey("aspen");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_BEES_0002 = createKey("aspen_bees_0002");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_BEES_005 = createKey("aspen_bees_005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_WITH_VINES = createKey("aspen_with_vines");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GREEN_ASPEN = createKey("green_aspen");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GREEN_ASPEN_BEES_0002 = createKey("green_aspen_bees_0002");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GREEN_ASPEN_BEES_005 = createKey("green_aspen_bees_005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GREEN_ASPEN_WITH_VINES = createKey("green_aspen_with_vines");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LAUREL = createKey("laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LAUREL_ORANGES_0005 = createKey("laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LAUREL_ORANGES_08 = createKey("laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LAUREL_WITH_VINES = createKey("laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LAUREL_BLOOD_ORANGES_08 = createKey("laurel_blood_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_LAUREL = createKey("large_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_LAUREL_ORANGES_0005 = createKey("large_laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_LAUREL_ORANGES_08 = createKey("large_laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_LAUREL_WITH_VINES = createKey("large_laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_LAUREL_BLOOD_ORANGES_08 = createKey("large_laurel_blood_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_LAUREL = createKey("giant_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_LAUREL_ORANGES_0005 = createKey("giant_laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_LAUREL_ORANGES_08 = createKey("giant_laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_LAUREL_WITH_VINES = createKey("giant_laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_LAUREL_BLOOD_ORANGES_08 = createKey("giant_laurel_blood_oranges_08");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL = createKey("dry_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL_ORANGES_0005 = createKey("dry_laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL_ORANGES_08 = createKey("dry_laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL_WITH_VINES = createKey("dry_laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL_BLOOD_ORANGES_08 = createKey("dry_laurel_blood_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_DRY_LAUREL = createKey("large_dry_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_DRY_LAUREL_ORANGES_0005 = createKey("large_dry_laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_DRY_LAUREL_ORANGES_08 = createKey("large_dry_laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_DRY_LAUREL_WITH_VINES = createKey("large_dry_laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_DRY_LAUREL_BLOOD_ORANGES_08 = createKey("large_dry_laurel_blood_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_DRY_LAUREL = createKey("giant_dry_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_DRY_LAUREL_ORANGES_0005 = createKey("giant_dry_laurel_oranges_0005");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_DRY_LAUREL_ORANGES_08 = createKey("giant_dry_laurel_oranges_08");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_DRY_LAUREL_WITH_VINES = createKey("giant_dry_laurel_with_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_DRY_LAUREL_BLOOD_ORANGES_08 = createKey("giant_dry_laurel_blood_oranges_08");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> KOUSA = createKey("kousa");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> BABY_KOUSA = createKey("baby_kousa");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> CURRANT = createKey("currant");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DEAD_CURRANT = createKey("dead_currant");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> GRIMWOOD = createKey("grimwood");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DEAD_GRIMWOOD = createKey("dead_grimwood");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> OAK_BUSH = createKey("oak_bush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DARK_OAK_BUSH = createKey("dark_oak_bush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MORADO_BUSH = createKey("morado_bush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MORADO_BUSH_NO_FLOWERS = createKey("morado_bush_no_flowers");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRY_LAUREL_BUSH = createKey("dry_laurel_bush");
+
+	// Rainforest
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_RAINFOREST = createKey("trees_rainforest");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> BUSHES_RAINFOREST = createKey("bushes_rainforest");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PODZOL = createKey("podzol");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PASSION_VINES = createKey("passion_vines");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WATER_HYACINTH = createKey("patch_water_hyacinth");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WATERLILY = createKey("patch_waterlily_rainforest");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> WARM_MONKEY_BRUSH = createKey("warm_monkey_brush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> HOT_MONKEY_BRUSH = createKey("hot_monkey_brush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SCALDING_MONKEY_BRUSH = createKey("scalding_monkey_brush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> MONKEY_BRUSH = createKey("monkey_brush");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> OCEAN_FLOOR_RAISER = createKey("ocean_floor_raiser");
+
+	// Dunes
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DUNE_ROCK = createKey("forest_rock");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SURFACE_FOSSIL = createKey("surface_fossil");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BARREL_CACTUS = createKey("patch_barrel_cactus");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_DUNE_GRASS = createKey("patch_dune_grass");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_ARID_SPROUTS = createKey("patch_arid_sprouts");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_FLOURISHING_DUNES = createKey("flower_flourishing_dunes");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_MELON_DUNES = createKey("patch_melon_dunes");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_DUNES = createKey("trees_dunes");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_PETRIFIED_DUNES = createKey("trees_petrified_dunes");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_FLOURISHING_DUNES = createKey("trees_flourishing_dunes");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_YUCCA_FLOWER = createKey("patch_yucca_flower");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_SHORT_ALOE_VERA = createKey("patch_short_aloe_vera");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TALL_ALOE_VERA = createKey("patch_tall_aloe_vera");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_ALOE_VERA = createKey("patch_aloe_vera");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SUSPICIOUS_ARID_SAND = createKey("suspicious_arid_sand");
+
+	// Aspen Parkland
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> CRUSTOSE = createKey("crustose");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_CRUSTOSE_LOG = createKey("fallen_crustose_log");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_ASPEN_PARKLAND = createKey("trees_aspen_parkland");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SINGLE_AGAVE = createKey("single_agave");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_AGAVE_LARGE = createKey("patch_agave_large");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_GOLDEN_GROWTHS = createKey("patch_golden_growths");
+
+	// Laurel Forest
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_LAUREL_FOREST = createKey("trees_laurel_forest");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_LAUREL_FOREST_LARGE = createKey("trees_laurel_forest_large");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_LAUREL_FOREST_GIANT = createKey("trees_laurel_forest_giant");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> OAKS_LAUREL = createKey("oaks_laurel");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_GRASS_LAUREL_FOREST = createKey("patch_grass_laurel_forest");
+
+	// Kousa Jungle
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SNOWY_BAMBOO = createKey("snowy_bamboo");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_KOUSA_JUNGLE = createKey("trees_kousa_jungle");
+
+	// Grimwoods
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_GRIMWOODS = createKey("trees_grimwoods");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> OMINOUS_BLOCK = createKey("ominous_block");
+
+	// Spiny Thicket
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SPINY_THICKET = createKey("trees_spiny_thicket");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> SINGLE_YUCCA_FLOWER = createKey("single_yucca_flower");
+
+	// Scrubland
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SCRUBLAND = createKey("trees_scrubland");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SCRUBLAND_SNOWY = createKey("trees_scrubland_snowy");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_SCRUBLAND = createKey("flower_scrubland");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> DRAGON_ROOTS = createKey("dragon_roots");
+
+	// Hot Springs
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> HOT_SPRINGS_ROCK = createKey("hot_springs_rock");
+
+	// Generic
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_DIRT = createKey("coarse_dirt");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_BUSH = createKey("birch_bush");
+
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_DEAD_BUSH = createKey("patch_dead_bush");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_LARGE_FERN = createKey("patch_large_fern");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CACTUS = createKey("patch_cactus");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CACTUS_TALL = createKey("patch_cactus_tall");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CACTUS_VERY_TALL = createKey("patch_cactus_very_tall");
 
 	private static final List<ResourceLocation> FOSSIL_STRUCTURES = List.of(ResourceLocation.withDefaultNamespace("fossil/spine_1"), ResourceLocation.withDefaultNamespace("fossil/spine_2"), ResourceLocation.withDefaultNamespace("fossil/spine_3"), ResourceLocation.withDefaultNamespace("fossil/spine_4"), ResourceLocation.withDefaultNamespace("fossil/skull_1"), ResourceLocation.withDefaultNamespace("fossil/skull_2"), ResourceLocation.withDefaultNamespace("fossil/skull_3"), ResourceLocation.withDefaultNamespace("fossil/skull_4"));
 	private static final List<ResourceLocation> FOSSIL_COAL_STRUCTURES = List.of(ResourceLocation.withDefaultNamespace("fossil/spine_1_coal"), ResourceLocation.withDefaultNamespace("fossil/spine_2_coal"), ResourceLocation.withDefaultNamespace("fossil/spine_3_coal"), ResourceLocation.withDefaultNamespace("fossil/spine_4_coal"), ResourceLocation.withDefaultNamespace("fossil/skull_1_coal"), ResourceLocation.withDefaultNamespace("fossil/skull_2_coal"), ResourceLocation.withDefaultNamespace("fossil/skull_3_coal"), ResourceLocation.withDefaultNamespace("fossil/skull_4_coal"));
 
-	public static final ConfiguredFeatureKey ROSEWOOD = KEYS.create("rosewood", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD));
-	public static final ConfiguredFeatureKey ROSEWOOD_BEES_0002 = KEYS.create("rosewood_bees_0002", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD_BEES_0002));
-	public static final ConfiguredFeatureKey ROSEWOOD_BEES_005 = KEYS.create("rosewood_bees_005", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD_BEES_005));
-
-	public static final ConfiguredFeatureKey MORADO = KEYS.create("morado", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO));
-	public static final ConfiguredFeatureKey MORADO_BEES_0002 = KEYS.create("morado_bees_0002", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO_BEES_0002));
-	public static final ConfiguredFeatureKey MORADO_BEES_005 = KEYS.create("morado_bees_005", context -> new ConfiguredFeature<>(AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO_BEES_005));
-
-	public static final ConfiguredFeatureKey YUCCA = KEYS.create("yucca", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA));
-	public static final ConfiguredFeatureKey YUCCA_WITH_FLOWERS = KEYS.create("yucca_with_flowers", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_WITH_FLOWERS));
-	public static final ConfiguredFeatureKey BABY_YUCCA = KEYS.create("baby_yucca", context -> new ConfiguredFeature<>(AtmosphericFeatures.BABY_YUCCA_TREE.get(), Configs.BABY_YUCCA));
-	public static final ConfiguredFeatureKey BABY_YUCCA_WITH_FLOWERS = KEYS.create("baby_yucca_with_flowers", context -> new ConfiguredFeature<>(AtmosphericFeatures.BABY_YUCCA_TREE.get(), Configs.BABY_YUCCA_WITH_FLOWERS));
-	public static final ConfiguredFeatureKey YUCCA_BEES_005 = KEYS.create("yucca_bees_005", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_BEES_005));
-	public static final ConfiguredFeatureKey YUCCA_BEES_005_WITH_FLOWERS = KEYS.create("yucca_bees_005_with_flowers", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_BEES_005_WITH_FLOWERS));
-	public static final ConfiguredFeatureKey PETRIFIED_YUCCA = KEYS.create("petrified_yucca", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.PETRIFIED_YUCCA));
-	public static final ConfiguredFeatureKey RED_PETRIFIED_YUCCA = KEYS.create("red_petrified_yucca", context -> new ConfiguredFeature<>(AtmosphericFeatures.YUCCA_TREE.get(), Configs.RED_PETRIFIED_YUCCA));
-
-	public static final ConfiguredFeatureKey ASPEN = KEYS.create("aspen", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN));
-	public static final ConfiguredFeatureKey ASPEN_BEES_0002 = KEYS.create("aspen_bees_0002", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_BEES_0002));
-	public static final ConfiguredFeatureKey ASPEN_BEES_005 = KEYS.create("aspen_bees_005", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_BEES_005));
-	public static final ConfiguredFeatureKey ASPEN_WITH_VINES = KEYS.create("aspen_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_WITH_VINES));
-
-	public static final ConfiguredFeatureKey GREEN_ASPEN = KEYS.create("green_aspen", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN));
-	public static final ConfiguredFeatureKey GREEN_ASPEN_BEES_0002 = KEYS.create("green_aspen_bees_0002", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_BEES_0002));
-	public static final ConfiguredFeatureKey GREEN_ASPEN_BEES_005 = KEYS.create("green_aspen_bees_005", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_BEES_005));
-	public static final ConfiguredFeatureKey GREEN_ASPEN_WITH_VINES = KEYS.create("green_aspen_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_WITH_VINES));
-
-	public static final ConfiguredFeatureKey LAUREL = KEYS.create("laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL));
-	public static final ConfiguredFeatureKey LAUREL_ORANGES_0005 = KEYS.create("laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey LAUREL_ORANGES_08 = KEYS.create("laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey LAUREL_WITH_VINES = KEYS.create("laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey LAUREL_BLOOD_ORANGES_08 = KEYS.create("laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08));
-	public static final ConfiguredFeatureKey LARGE_LAUREL = KEYS.create("large_laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL));
-	public static final ConfiguredFeatureKey LARGE_LAUREL_ORANGES_0005 = KEYS.create("large_laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey LARGE_LAUREL_ORANGES_08 = KEYS.create("large_laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey LARGE_LAUREL_WITH_VINES = KEYS.create("large_laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey LARGE_LAUREL_BLOOD_ORANGES_08 = KEYS.create("large_laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08));
-	public static final ConfiguredFeatureKey GIANT_LAUREL = KEYS.create("giant_laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL));
-	public static final ConfiguredFeatureKey GIANT_LAUREL_ORANGES_0005 = KEYS.create("giant_laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey GIANT_LAUREL_ORANGES_08 = KEYS.create("giant_laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey GIANT_LAUREL_WITH_VINES = KEYS.create("giant_laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey GIANT_LAUREL_BLOOD_ORANGES_08 = KEYS.create("giant_laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08));
-
-	public static final ConfiguredFeatureKey DRY_LAUREL = KEYS.create("dry_laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL));
-	public static final ConfiguredFeatureKey DRY_LAUREL_ORANGES_0005 = KEYS.create("dry_laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey DRY_LAUREL_ORANGES_08 = KEYS.create("dry_laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey DRY_LAUREL_WITH_VINES = KEYS.create("dry_laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey DRY_LAUREL_BLOOD_ORANGES_08 = KEYS.create("dry_laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08));
-	public static final ConfiguredFeatureKey LARGE_DRY_LAUREL = KEYS.create("large_dry_laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL));
-	public static final ConfiguredFeatureKey LARGE_DRY_LAUREL_ORANGES_0005 = KEYS.create("large_dry_laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey LARGE_DRY_LAUREL_ORANGES_08 = KEYS.create("large_dry_laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey LARGE_DRY_LAUREL_WITH_VINES = KEYS.create("large_dry_laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey LARGE_DRY_LAUREL_BLOOD_ORANGES_08 = KEYS.create("large_dry_laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08));
-	public static final ConfiguredFeatureKey GIANT_DRY_LAUREL = KEYS.create("giant_dry_laurel", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL));
-	public static final ConfiguredFeatureKey GIANT_DRY_LAUREL_ORANGES_0005 = KEYS.create("giant_dry_laurel_oranges_0005", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005));
-	public static final ConfiguredFeatureKey GIANT_DRY_LAUREL_ORANGES_08 = KEYS.create("giant_dry_laurel_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08));
-	public static final ConfiguredFeatureKey GIANT_DRY_LAUREL_WITH_VINES = KEYS.create("giant_dry_laurel_with_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES));
-	public static final ConfiguredFeatureKey GIANT_DRY_LAUREL_BLOOD_ORANGES_08 = KEYS.create("giant_dry_laurel_blood_oranges_08", context -> new ConfiguredFeature<>(AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08));
-
-	public static final ConfiguredFeatureKey KOUSA = KEYS.create("kousa", context -> new ConfiguredFeature<>(AtmosphericFeatures.KOUSA_TREE.get(), Configs.KOUSA));
-	public static final ConfiguredFeatureKey BABY_KOUSA = KEYS.create("baby_kousa", context -> new ConfiguredFeature<>(AtmosphericFeatures.BABY_KOUSA_TREE.get(), Configs.BABY_KOUSA));
-	public static final ConfiguredFeatureKey CURRANT = KEYS.create("currant", context -> new ConfiguredFeature<>(AtmosphericFeatures.CURRANT_TREE.get(), Configs.CURRANT));
-	public static final ConfiguredFeatureKey DEAD_CURRANT = KEYS.create("dead_currant", context -> new ConfiguredFeature<>(AtmosphericFeatures.CURRANT_TREE.get(), Configs.DEAD_CURRANT));
-
-	public static final ConfiguredFeatureKey GRIMWOOD = KEYS.create("grimwood", context -> new ConfiguredFeature<>(AtmosphericFeatures.GRIMWOOD_TREE.get(), Configs.GRIMWOOD));
-	public static final ConfiguredFeatureKey DEAD_GRIMWOOD = KEYS.create("dead_grimwood", context -> new ConfiguredFeature<>(AtmosphericFeatures.GRIMWOOD_TREE.get(), Configs.DEAD_GRIMWOOD));
-
-	public static final ConfiguredFeatureKey OAK_BUSH = KEYS.create("oak_bush", context -> new ConfiguredFeature<>(Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.OAK_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.OAK_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build()));
-	public static final ConfiguredFeatureKey DARK_OAK_BUSH = KEYS.create("dark_oak_bush", context -> new ConfiguredFeature<>(Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.DARK_OAK_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build()));
-	public static final ConfiguredFeatureKey MORADO_BUSH = KEYS.create("morado_bush", context -> new ConfiguredFeature<>(Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(AtmosphericBlocks.MORADO_LOG.get()), new StraightTrunkPlacer(1, 0, 0), new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.MORADO_LEAVES.get().defaultBlockState(), 2).add(AtmosphericBlocks.FLOWERING_MORADO_LEAVES.get().defaultBlockState(), 6).build()), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build()));
-	public static final ConfiguredFeatureKey MORADO_BUSH_NO_FLOWERS = KEYS.create("morado_bush_no_flowers", context -> new ConfiguredFeature<>(Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(AtmosphericBlocks.MORADO_LOG.get()), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(AtmosphericBlocks.MORADO_LEAVES.get()), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build()));
-	public static final ConfiguredFeatureKey DRY_LAUREL_BUSH = KEYS.create("dry_laurel_bush", context -> new ConfiguredFeature<>(AtmosphericFeatures.SMALL_BUSH.get(), Configs.DRY_LAUREL_BUSH));
-
-	// Rainforest
-
-	public static final ConfiguredFeatureKey TREES_RAINFOREST = KEYS.create("trees_rainforest", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.MORADO_BEES_0002.key()), 0.025F)), lookup.getOrThrow(AtmosphericPlacedFeatures.ROSEWOOD_BEES_0002.key()))));
-	public static final ConfiguredFeatureKey BUSHES_RAINFOREST = KEYS.create("bushes_rainforest", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(TreePlacements.FANCY_OAK_CHECKED), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH.key()), 0.15F)), lookup.getOrThrow(AtmosphericPlacedFeatures.OAK_BUSH.key()))));
-
-	public static final ConfiguredFeatureKey PODZOL = KEYS.create("podzol", context -> new ConfiguredFeature<>(AtmosphericFeatures.PODZOL.get(), new ProbabilityFeatureConfiguration(0.2F)));
-	public static final ConfiguredFeatureKey PASSION_VINES = KEYS.create("passion_vines", context -> new ConfiguredFeature<>(AtmosphericFeatures.PASSION_VINE.get(), NoneFeatureConfiguration.INSTANCE));
-	public static final ConfiguredFeatureKey PATCH_WATER_HYACINTH = KEYS.create("patch_water_hyacinth", context -> new ConfiguredFeature<>(AtmosphericFeatures.WATER_HYACINTH_PATCH.get(), NoneFeatureConfiguration.INSTANCE));
-	public static final ConfiguredFeatureKey PATCH_WATERLILY = KEYS.create("patch_waterlily_rainforest", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(10, 7, 3, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.LILY_PAD))))));
-
-	public static final ConfiguredFeatureKey WARM_MONKEY_BRUSH = KEYS.create("warm_monkey_brush", context -> new ConfiguredFeature<>(AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.WARM_MONKEY_BRUSH.get()))));
-	public static final ConfiguredFeatureKey HOT_MONKEY_BRUSH = KEYS.create("hot_monkey_brush", context -> new ConfiguredFeature<>(AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.HOT_MONKEY_BRUSH.get()))));
-	public static final ConfiguredFeatureKey SCALDING_MONKEY_BRUSH = KEYS.create("scalding_monkey_brush", context -> new ConfiguredFeature<>(AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.SCALDING_MONKEY_BRUSH.get()))));
-	public static final ConfiguredFeatureKey MONKEY_BRUSH = KEYS.create("monkey_brush", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.SCALDING_MONKEY_BRUSH.key()), 0.166666667F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.HOT_MONKEY_BRUSH.key()), 0.333333334F)), lookup.getOrThrow(AtmosphericPlacedFeatures.WARM_MONKEY_BRUSH.key()))));
-
-	public static final ConfiguredFeatureKey OCEAN_FLOOR_RAISER = KEYS.create("ocean_floor_raiser", context -> new ConfiguredFeature<>(AtmosphericFeatures.OCEAN_FLOOR_RAISER.get(), NoneFeatureConfiguration.INSTANCE));
-
-	// Dunes
-
-	public static final ConfiguredFeatureKey DUNE_ROCK = KEYS.create("forest_rock", context -> new ConfiguredFeature<>(AtmosphericFeatures.DUNE_ROCK.get(), new BlockStateConfiguration(AtmosphericBlocks.ARID_SANDSTONE.get().defaultBlockState())));
-	public static final ConfiguredFeatureKey SURFACE_FOSSIL = KEYS.create("surface_fossil", context -> new ConfiguredFeature<>(AtmosphericFeatures.SURFACE_FOSSIL.get(), new FossilFeatureConfiguration(FOSSIL_STRUCTURES, FOSSIL_COAL_STRUCTURES, context.lookup(Registries.PROCESSOR_LIST).getOrThrow(ProcessorLists.FOSSIL_ROT), context.lookup(Registries.PROCESSOR_LIST).getOrThrow(ProcessorLists.FOSSIL_COAL), 4)));
-	public static final ConfiguredFeatureKey PATCH_BARREL_CACTUS = KEYS.create("patch_barrel_cactus", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new RandomizedIntStateProvider(BlockStateProvider.simple(AtmosphericBlocks.BARREL_CACTUS.get()), BarrelCactusBlock.AGE, UniformInt.of(0, 3))), List.of(Blocks.SAND, Blocks.RED_SAND, AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get()))));
-	public static final ConfiguredFeatureKey PATCH_DUNE_GRASS = KEYS.create("patch_dune_grass", context -> new ConfiguredFeature<>(AtmosphericFeatures.COARSE_DIRT_PATCH.get(), new LargeDiskConfiguration(Blocks.COARSE_DIRT.defaultBlockState(), UniformInt.of(1, 7), 2, Lists.newArrayList(AtmosphericBlocks.RED_ARID_SAND.get().defaultBlockState(), AtmosphericBlocks.ARID_SAND.get().defaultBlockState()))));
-	public static final ConfiguredFeatureKey PATCH_ARID_SPROUTS = KEYS.create("patch_arid_sprouts", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(32, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.ARID_SPROUTS.get()))))));
-	public static final ConfiguredFeatureKey FLOWER_FLOURISHING_DUNES = KEYS.create("flower_flourishing_dunes", context -> new ConfiguredFeature<>(Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.GILIA.get()))))));
-	public static final ConfiguredFeatureKey PATCH_MELON_DUNES = KEYS.create("patch_melon_dunes", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MELON)), BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get())))))));
-
-	public static final ConfiguredFeatureKey TREES_DUNES = KEYS.create("trees_dunes", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.YUCCA_WITH_FLOWERS.key()), 0.25F)), lookup.getOrThrow(AtmosphericPlacedFeatures.YUCCA.key()))));
-	public static final ConfiguredFeatureKey TREES_PETRIFIED_DUNES = KEYS.create("trees_petrified_dunes", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.RED_PETRIFIED_YUCCA.key()), 0.25F)), lookup.getOrThrow(AtmosphericPlacedFeatures.PETRIFIED_YUCCA.key()))));
-	public static final ConfiguredFeatureKey TREES_FLOURISHING_DUNES = KEYS.create("trees_flourishing_dunes", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS.key()), 0.25F)), lookup.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA.key()))));
-
-	public static final ConfiguredFeatureKey PATCH_YUCCA_FLOWER = KEYS.create("patch_yucca_flower", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.YUCCA_FLOWER.get().defaultBlockState(), 1).add(AtmosphericBlocks.TALL_YUCCA_FLOWER.get().defaultBlockState(), 2).build())), List.of(AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get()))));
-
-	public static final ConfiguredFeatureKey PATCH_SHORT_ALOE_VERA = KEYS.create("patch_short_aloe_vera", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.ALOE_VERA.get().defaultBlockState().setValue(AloeVeraBlock.AGE, 5))), List.of(AtmosphericBlocks.RED_ARID_SAND.get()))));
-	public static final ConfiguredFeatureKey PATCH_TALL_ALOE_VERA = KEYS.create("patch_tall_aloe_vera", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.TALL_ALOE_VERA.get().defaultBlockState().setValue(AloeVeraTallBlock.AGE, 8))), List.of(AtmosphericBlocks.ARID_SAND.get()))));
-	public static final ConfiguredFeatureKey PATCH_ALOE_VERA = KEYS.create("patch_aloe_vera", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.PATCH_TALL_ALOE_VERA.key()), 0.5F)), lookup.getOrThrow(AtmosphericPlacedFeatures.PATCH_SHORT_ALOE_VERA.key()))));
-
-	public static final ConfiguredFeatureKey SUSPICIOUS_ARID_SAND = KEYS.create("suspicious_arid_sand", context -> new ConfiguredFeature<>(AtmosphericFeatures.SUSPICIOUS_ARID_SAND.get(), NoneFeatureConfiguration.INSTANCE));
-
-	// Aspen Parkland
-
-	public static final ConfiguredFeatureKey CRUSTOSE = KEYS.create("crustose", context -> new ConfiguredFeature<>(AtmosphericFeatures.CRUSTOSE.get(), new ProbabilityFeatureConfiguration(0.1F)));
-	public static final ConfiguredFeatureKey FALLEN_CRUSTOSE_LOG = KEYS.create("fallen_crustose_log", context -> new ConfiguredFeature<>(AtmosphericFeatures.FALLEN_LOG.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.CRUSTOSE_LOG.get()))));
-	public static final ConfiguredFeatureKey TREES_ASPEN_PARKLAND = KEYS.create("trees_aspen_parkland", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH.key()), 0.1F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.ASPEN_WITH_VINES.key()), 0.075F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GREEN_ASPEN_WITH_VINES.key()), 0.025F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GREEN_ASPEN_BEES_0002.key()), 0.2F)), lookup.getOrThrow(AtmosphericPlacedFeatures.ASPEN_BEES_0002.key()))));
-	public static final ConfiguredFeatureKey SINGLE_AGAVE = KEYS.create("single_agave", context -> new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.AGAVE.get()))));
-	public static final ConfiguredFeatureKey PATCH_AGAVE_LARGE = KEYS.create("patch_agave_large", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(512, 12, 5, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.AGAVE.get()))))));
-	public static final ConfiguredFeatureKey PATCH_GOLDEN_GROWTHS = KEYS.create("patch_golden_growths", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(32, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.GOLDEN_GROWTHS.get()))))));
-
-	// Laurel Forest
-
-	public static final ConfiguredFeatureKey TREES_LAUREL_FOREST = KEYS.create("trees_laurel_forest", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_WITH_VINES.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.LAUREL_WITH_VINES.key()), 0.45F)), lookup.getOrThrow(AtmosphericPlacedFeatures.LAUREL.key()))));
-	public static final ConfiguredFeatureKey TREES_LAUREL_FOREST_LARGE = KEYS.create("trees_laurel_forest_large", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.LARGE_DRY_LAUREL_WITH_VINES.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.LARGE_DRY_LAUREL.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.LARGE_LAUREL_WITH_VINES.key()), 0.45F)), lookup.getOrThrow(AtmosphericPlacedFeatures.LARGE_LAUREL.key()))));
-	public static final ConfiguredFeatureKey TREES_LAUREL_FOREST_GIANT = KEYS.create("trees_laurel_forest_giant", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GIANT_DRY_LAUREL_WITH_VINES.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GIANT_DRY_LAUREL.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GIANT_LAUREL_WITH_VINES.key()), 0.45F)), lookup.getOrThrow(AtmosphericPlacedFeatures.GIANT_LAUREL.key()))));
-	public static final ConfiguredFeatureKey OAKS_LAUREL = KEYS.create("oaks_laurel", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(TreePlacements.FANCY_OAK_CHECKED), 0.25F), new WeightedPlacedFeature(lookup.getOrThrow(TreePlacements.OAK_CHECKED), 0.1F)), lookup.getOrThrow(AtmosphericPlacedFeatures.OAK_BUSH.key()))));
-	public static final ConfiguredFeatureKey PATCH_GRASS_LAUREL_FOREST = KEYS.create("patch_grass_laurel_forest", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, grassPatch(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(Blocks.SHORT_GRASS.defaultBlockState(), 1).add(Blocks.FERN.defaultBlockState(), 6)), 32)));
-
-	// Kousa Jungle
-
-	public static final ConfiguredFeatureKey SNOWY_BAMBOO = KEYS.create("snowy_bamboo", context -> new ConfiguredFeature<>(AtmosphericFeatures.SNOWY_BAMBOO.get(), new ProbabilityFeatureConfiguration(1.0F)));
-	public static final ConfiguredFeatureKey TREES_KOUSA_JUNGLE = KEYS.create("trees_kousa_jungle", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(TreePlacements.BIRCH_CHECKED), 0.3F)), lookup.getOrThrow(AtmosphericPlacedFeatures.KOUSA.key()))));
-
-	// Grimwoods
-
-	public static final ConfiguredFeatureKey TREES_GRIMWOODS = KEYS.create("trees_grimwoods", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DARK_OAK_BUSH.key()), 0.1F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.GRIMWOOD.key()), 0.0001F)), lookup.getOrThrow(AtmosphericPlacedFeatures.DEAD_GRIMWOOD.key()))));
-	public static final ConfiguredFeatureKey OMINOUS_BLOCK = KEYS.create("ominous_block", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(1, 0, 0, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(Configs.ominousGrimwoodsBlocks()), BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT))))));
-
-	// Spiny Thicket
-
-	public static final ConfiguredFeatureKey TREES_SPINY_THICKET = KEYS.create("trees_spiny_thicket", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(TreePlacements.ACACIA_CHECKED), 0.25F)), lookup.getOrThrow(AtmosphericPlacedFeatures.ROSEWOOD_BEES_0002.key()))));
-	public static final ConfiguredFeatureKey SINGLE_YUCCA_FLOWER = KEYS.create("single_yucca_flower", context -> new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.YUCCA_FLOWER.get()))));
-
-	// Scrubland
-
-	public static final ConfiguredFeatureKey TREES_SCRUBLAND = KEYS.create("trees_scrubland", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH_SAND.key()), 0.2F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL.key()), 0.08F)), lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_BUSH.key()))));
-	public static final ConfiguredFeatureKey TREES_SCRUBLAND_SNOWY = KEYS.create("trees_scrubland_snowy", (context, lookup) -> new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS.key()), 0.05F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH_SAND_NO_FLOWERS.key()), 0.2F), new WeightedPlacedFeature(lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL.key()), 0.08F)), lookup.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_BUSH.key()))));
-	public static final ConfiguredFeatureKey FLOWER_SCRUBLAND = KEYS.create("flower_scrubland", context -> new ConfiguredFeature<>(Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.FIRETHORN.get().defaultBlockState(), 1).add(AtmosphericBlocks.FORSYTHIA.get().defaultBlockState(), 1).build()))))));
-	public static final ConfiguredFeatureKey DRAGON_ROOTS = KEYS.create("dragon_roots", context -> new ConfiguredFeature<>(AtmosphericFeatures.DRAGON_ROOTS.get(), NoneFeatureConfiguration.INSTANCE));
-
-	// Hot Springs
-
-	public static final ConfiguredFeatureKey HOT_SPRINGS_ROCK = KEYS.create("hot_springs_rock", context -> new ConfiguredFeature<>(Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState())));
-
-	// Generic
-
-	public static final ConfiguredFeatureKey COARSE_DIRT = KEYS.create("coarse_dirt", context -> new ConfiguredFeature<>(AtmosphericFeatures.COARSE_DIRT.get(), new ProbabilityFeatureConfiguration(0.1F)));
-
-	public static final ConfiguredFeatureKey BIRCH_BUSH = KEYS.create("birch_bush", context -> new ConfiguredFeature<>(Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.BIRCH_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.BIRCH_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build()));
-
-	public static final ConfiguredFeatureKey PATCH_DEAD_BUSH = KEYS.create("patch_dead_bush", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, grassPatch(BlockStateProvider.simple(Blocks.DEAD_BUSH), 4)));
-	public static final ConfiguredFeatureKey PATCH_LARGE_FERN = KEYS.create("patch_large_fern", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.LARGE_FERN)))));
-	public static final ConfiguredFeatureKey PATCH_CACTUS = KEYS.create("patch_cactus", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(10, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))))));
-	public static final ConfiguredFeatureKey PATCH_CACTUS_TALL = KEYS.create("patch_cactus_tall", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(10, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(3, 6), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))))));
-	public static final ConfiguredFeatureKey PATCH_CACTUS_VERY_TALL = KEYS.create("patch_cactus_very_tall", context -> new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(70, 12, 4, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(9, 12), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO)))))));
-
 	public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		KEYS.bootstrap(context);
-	}
+		HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
+		HolderGetter<StructureProcessorList> processors = context.lookup(Registries.PROCESSOR_LIST);
 
-	public record ConfiguredFeatureKey(ResourceKey<ConfiguredFeature<?, ?>> key, Function<BootstrapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> factory) {
+		register(context, ROSEWOOD, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD);
+		register(context, ROSEWOOD_BEES_0002, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD_BEES_0002);
+		register(context, ROSEWOOD_BEES_005, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.ROSEWOOD_BEES_005);
 
-		public void register(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-			context.register(this.key, this.factory.apply(context));
-		}
+		register(context, MORADO, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO);
+		register(context, MORADO_BEES_0002, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO_BEES_0002);
+		register(context, MORADO_BEES_005, AtmosphericFeatures.ROSEWOOD_TREE.get(), Configs.MORADO_BEES_005);
 
-		public static final class Registry {
-			private final String namespace;
-			private final Map<ResourceKey<ConfiguredFeature<?, ?>>, ConfiguredFeatureKey> keys = new LinkedHashMap<>();
+		register(context, YUCCA, AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA);
+		register(context, YUCCA_WITH_FLOWERS, AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_WITH_FLOWERS);
+		register(context, BABY_YUCCA, AtmosphericFeatures.BABY_YUCCA_TREE.get(), Configs.BABY_YUCCA);
+		register(context, BABY_YUCCA_WITH_FLOWERS, AtmosphericFeatures.BABY_YUCCA_TREE.get(), Configs.BABY_YUCCA_WITH_FLOWERS);
+		register(context, YUCCA_BEES_005, AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_BEES_005);
+		register(context, YUCCA_BEES_005_WITH_FLOWERS, AtmosphericFeatures.YUCCA_TREE.get(), Configs.YUCCA_BEES_005_WITH_FLOWERS);
+		register(context, PETRIFIED_YUCCA, AtmosphericFeatures.YUCCA_TREE.get(), Configs.PETRIFIED_YUCCA);
+		register(context, RED_PETRIFIED_YUCCA, AtmosphericFeatures.YUCCA_TREE.get(), Configs.RED_PETRIFIED_YUCCA);
 
-			public Registry(String namespace) {
-				this.namespace = namespace;
-			}
+		register(context, ASPEN, AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN);
+		register(context, ASPEN_BEES_0002, AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_BEES_0002);
+		register(context, ASPEN_BEES_005, AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_BEES_005);
+		register(context, ASPEN_WITH_VINES, AtmosphericFeatures.ASPEN_TREE.get(), Configs.ASPEN_WITH_VINES);
 
-			public synchronized ConfiguredFeatureKey create(String name, Function<BootstrapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> factory) {
-				return this.add(new ConfiguredFeatureKey(this.createKey(name), factory));
-			}
+		register(context, GREEN_ASPEN, AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN);
+		register(context, GREEN_ASPEN_BEES_0002, AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_BEES_0002);
+		register(context, GREEN_ASPEN_BEES_005, AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_BEES_005);
+		register(context, GREEN_ASPEN_WITH_VINES, AtmosphericFeatures.ASPEN_TREE.get(), Configs.GREEN_ASPEN_WITH_VINES);
 
-			public synchronized ConfiguredFeatureKey create(String name, BiFunction<BootstrapContext<ConfiguredFeature<?, ?>>, HolderGetter<PlacedFeature>, ConfiguredFeature<?, ?>> factory) {
-				return this.create(name, context -> factory.apply(context, context.lookup(Registries.PLACED_FEATURE)));
-			}
+		register(context, LAUREL, AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL);
+		register(context, LAUREL_ORANGES_0005, AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005);
+		register(context, LAUREL_ORANGES_08, AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08);
+		register(context, LAUREL_WITH_VINES, AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES);
+		register(context, LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08);
+		register(context, LARGE_LAUREL, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL);
+		register(context, LARGE_LAUREL_ORANGES_0005, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005);
+		register(context, LARGE_LAUREL_ORANGES_08, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08);
+		register(context, LARGE_LAUREL_WITH_VINES, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES);
+		register(context, LARGE_LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08);
+		register(context, GIANT_LAUREL, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL);
+		register(context, GIANT_LAUREL_ORANGES_0005, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_0005);
+		register(context, GIANT_LAUREL_ORANGES_08, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_ORANGES_08);
+		register(context, GIANT_LAUREL_WITH_VINES, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_WITH_VINES);
+		register(context, GIANT_LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.LAUREL_BLOOD_ORANGES_08);
 
-			private ConfiguredFeatureKey add(ConfiguredFeatureKey key) {
-				if (this.keys.putIfAbsent(key.key(), key) != null) {
-					throw new IllegalArgumentException("Duplicate configured feature key: " + key.key().location());
-				}
-				return key;
-			}
+		register(context, DRY_LAUREL, AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL);
+		register(context, DRY_LAUREL_ORANGES_0005, AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005);
+		register(context, DRY_LAUREL_ORANGES_08, AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08);
+		register(context, DRY_LAUREL_WITH_VINES, AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES);
+		register(context, DRY_LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08);
+		register(context, LARGE_DRY_LAUREL, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL);
+		register(context, LARGE_DRY_LAUREL_ORANGES_0005, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005);
+		register(context, LARGE_DRY_LAUREL_ORANGES_08, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08);
+		register(context, LARGE_DRY_LAUREL_WITH_VINES, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES);
+		register(context, LARGE_DRY_LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.LARGE_LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08);
+		register(context, GIANT_DRY_LAUREL, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL);
+		register(context, GIANT_DRY_LAUREL_ORANGES_0005, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_0005);
+		register(context, GIANT_DRY_LAUREL_ORANGES_08, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_ORANGES_08);
+		register(context, GIANT_DRY_LAUREL_WITH_VINES, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_WITH_VINES);
+		register(context, GIANT_DRY_LAUREL_BLOOD_ORANGES_08, AtmosphericFeatures.GIANT_LAUREL_TREE.get(), Configs.DRY_LAUREL_BLOOD_ORANGES_08);
 
-			private ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
-				return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(this.namespace, name));
-			}
+		register(context, KOUSA, AtmosphericFeatures.KOUSA_TREE.get(), Configs.KOUSA);
+		register(context, BABY_KOUSA, AtmosphericFeatures.BABY_KOUSA_TREE.get(), Configs.BABY_KOUSA);
+		register(context, CURRANT, AtmosphericFeatures.CURRANT_TREE.get(), Configs.CURRANT);
+		register(context, DEAD_CURRANT, AtmosphericFeatures.CURRANT_TREE.get(), Configs.DEAD_CURRANT);
 
-			public void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-				List<ConfiguredFeatureKey> keys;
-				synchronized (this) {
-					keys = List.copyOf(this.keys.values());
-				}
-				keys.forEach(key -> key.register(context));
-			}
-		}
+		register(context, GRIMWOOD, AtmosphericFeatures.GRIMWOOD_TREE.get(), Configs.GRIMWOOD);
+		register(context, DEAD_GRIMWOOD, AtmosphericFeatures.GRIMWOOD_TREE.get(), Configs.DEAD_GRIMWOOD);
+
+		register(context, OAK_BUSH, Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.OAK_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.OAK_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build());
+		register(context, DARK_OAK_BUSH, Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.DARK_OAK_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.DARK_OAK_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build());
+		register(context, MORADO_BUSH, Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(AtmosphericBlocks.MORADO_LOG.get()), new StraightTrunkPlacer(1, 0, 0), new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.MORADO_LEAVES.get().defaultBlockState(), 2).add(AtmosphericBlocks.FLOWERING_MORADO_LEAVES.get().defaultBlockState(), 6).build()), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build());
+		register(context, MORADO_BUSH_NO_FLOWERS, Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(AtmosphericBlocks.MORADO_LOG.get()), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(AtmosphericBlocks.MORADO_LEAVES.get()), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build());
+		register(context, DRY_LAUREL_BUSH, AtmosphericFeatures.SMALL_BUSH.get(), Configs.DRY_LAUREL_BUSH);
+
+		// Rainforest
+
+		register(context, TREES_RAINFOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.MORADO_BEES_0002), 0.025F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.ROSEWOOD_BEES_0002)));
+		register(context, BUSHES_RAINFOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.FANCY_OAK_CHECKED), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH), 0.15F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.OAK_BUSH)));
+
+		register(context, PODZOL, AtmosphericFeatures.PODZOL.get(), new ProbabilityFeatureConfiguration(0.2F));
+		register(context, PASSION_VINES, AtmosphericFeatures.PASSION_VINE.get(), NoneFeatureConfiguration.INSTANCE);
+		register(context, PATCH_WATER_HYACINTH, AtmosphericFeatures.WATER_HYACINTH_PATCH.get(), NoneFeatureConfiguration.INSTANCE);
+		register(context, PATCH_WATERLILY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(10, 7, 3, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.LILY_PAD)))));
+
+		register(context, WARM_MONKEY_BRUSH, AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.WARM_MONKEY_BRUSH.get())));
+		register(context, HOT_MONKEY_BRUSH, AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.HOT_MONKEY_BRUSH.get())));
+		register(context, SCALDING_MONKEY_BRUSH, AtmosphericFeatures.MONKEY_BRUSH.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.SCALDING_MONKEY_BRUSH.get())));
+		register(context, MONKEY_BRUSH, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.SCALDING_MONKEY_BRUSH), 0.166666667F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.HOT_MONKEY_BRUSH), 0.333333334F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.WARM_MONKEY_BRUSH)));
+
+		register(context, OCEAN_FLOOR_RAISER, AtmosphericFeatures.OCEAN_FLOOR_RAISER.get(), NoneFeatureConfiguration.INSTANCE);
+
+		// Dunes
+
+		register(context, DUNE_ROCK, AtmosphericFeatures.DUNE_ROCK.get(), new BlockStateConfiguration(AtmosphericBlocks.ARID_SANDSTONE.get().defaultBlockState()));
+		register(context, SURFACE_FOSSIL, AtmosphericFeatures.SURFACE_FOSSIL.get(), new FossilFeatureConfiguration(FOSSIL_STRUCTURES, FOSSIL_COAL_STRUCTURES, processors.getOrThrow(ProcessorLists.FOSSIL_ROT), processors.getOrThrow(ProcessorLists.FOSSIL_COAL), 4));
+		register(context, PATCH_BARREL_CACTUS, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new RandomizedIntStateProvider(BlockStateProvider.simple(AtmosphericBlocks.BARREL_CACTUS.get()), BarrelCactusBlock.AGE, UniformInt.of(0, 3))), List.of(Blocks.SAND, Blocks.RED_SAND, AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get())));
+		register(context, PATCH_DUNE_GRASS, AtmosphericFeatures.COARSE_DIRT_PATCH.get(), new LargeDiskConfiguration(Blocks.COARSE_DIRT.defaultBlockState(), UniformInt.of(1, 7), 2, Lists.newArrayList(AtmosphericBlocks.RED_ARID_SAND.get().defaultBlockState(), AtmosphericBlocks.ARID_SAND.get().defaultBlockState())));
+		register(context, PATCH_ARID_SPROUTS, Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(32, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.ARID_SPROUTS.get())))));
+		register(context, FLOWER_FLOURISHING_DUNES, Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.GILIA.get())))));
+		register(context, PATCH_MELON_DUNES, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MELON)), BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get()))))));
+
+		register(context, TREES_DUNES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.YUCCA_WITH_FLOWERS), 0.25F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.YUCCA)));
+		register(context, TREES_PETRIFIED_DUNES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.RED_PETRIFIED_YUCCA), 0.25F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.PETRIFIED_YUCCA)));
+		register(context, TREES_FLOURISHING_DUNES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS), 0.25F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA)));
+
+		register(context, PATCH_YUCCA_FLOWER, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.YUCCA_FLOWER.get().defaultBlockState(), 1).add(AtmosphericBlocks.TALL_YUCCA_FLOWER.get().defaultBlockState(), 2).build())), List.of(AtmosphericBlocks.ARID_SAND.get(), AtmosphericBlocks.RED_ARID_SAND.get())));
+
+		register(context, PATCH_SHORT_ALOE_VERA, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.ALOE_VERA.get().defaultBlockState().setValue(AloeVeraBlock.AGE, 5))), List.of(AtmosphericBlocks.RED_ARID_SAND.get())));
+		register(context, PATCH_TALL_ALOE_VERA, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.TALL_ALOE_VERA.get().defaultBlockState().setValue(AloeVeraTallBlock.AGE, 8))), List.of(AtmosphericBlocks.ARID_SAND.get())));
+		register(context, PATCH_ALOE_VERA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.PATCH_TALL_ALOE_VERA), 0.5F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.PATCH_SHORT_ALOE_VERA)));
+
+		register(context, SUSPICIOUS_ARID_SAND, AtmosphericFeatures.SUSPICIOUS_ARID_SAND.get(), NoneFeatureConfiguration.INSTANCE);
+
+		// Aspen Parkland
+
+		register(context, CRUSTOSE, AtmosphericFeatures.CRUSTOSE.get(), new ProbabilityFeatureConfiguration(0.1F));
+		register(context, FALLEN_CRUSTOSE_LOG, AtmosphericFeatures.FALLEN_LOG.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.CRUSTOSE_LOG.get())));
+		register(context, TREES_ASPEN_PARKLAND, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH), 0.1F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.ASPEN_WITH_VINES), 0.075F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GREEN_ASPEN_WITH_VINES), 0.025F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GREEN_ASPEN_BEES_0002), 0.2F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.ASPEN_BEES_0002)));
+		register(context, SINGLE_AGAVE, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.AGAVE.get())));
+		register(context, PATCH_AGAVE_LARGE, Feature.RANDOM_PATCH, new RandomPatchConfiguration(512, 12, 5, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.AGAVE.get())))));
+		register(context, PATCH_GOLDEN_GROWTHS, Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(32, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.GOLDEN_GROWTHS.get())))));
+
+		// Laurel Forest
+
+		register(context, TREES_LAUREL_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_WITH_VINES), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LAUREL_WITH_VINES), 0.45F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LAUREL)));
+		register(context, TREES_LAUREL_FOREST_LARGE, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LARGE_DRY_LAUREL_WITH_VINES), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LARGE_DRY_LAUREL), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LARGE_LAUREL_WITH_VINES), 0.45F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.LARGE_LAUREL)));
+		register(context, TREES_LAUREL_FOREST_GIANT, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GIANT_DRY_LAUREL_WITH_VINES), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GIANT_DRY_LAUREL), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GIANT_LAUREL_WITH_VINES), 0.45F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GIANT_LAUREL)));
+		register(context, PATCH_GRASS_LAUREL_FOREST, Feature.RANDOM_PATCH, grassPatch(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(Blocks.SHORT_GRASS.defaultBlockState(), 1).add(Blocks.FERN.defaultBlockState(), 6)), 32));
+		register(context, OAKS_LAUREL, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.FANCY_OAK_CHECKED), 0.25F), new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.OAK_CHECKED), 0.1F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.OAK_BUSH)));
+
+		// Kousa Jungle
+
+		register(context, SNOWY_BAMBOO, AtmosphericFeatures.SNOWY_BAMBOO.get(), new ProbabilityFeatureConfiguration(1.0F));
+		register(context, TREES_KOUSA_JUNGLE, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.BIRCH_CHECKED), 0.3F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.KOUSA)));
+
+		// Grimwoods
+
+		register(context, TREES_GRIMWOODS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DARK_OAK_BUSH), 0.1F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.GRIMWOOD), 0.0001F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DEAD_GRIMWOOD)));
+		register(context, OMINOUS_BLOCK, Feature.RANDOM_PATCH, new RandomPatchConfiguration(1, 0, 0, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(Configs.ominousGrimwoodsBlocks()), BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT)))));
+
+		// Spiny Thicket
+
+		register(context, TREES_SPINY_THICKET, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.ACACIA_CHECKED), 0.25F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.ROSEWOOD_BEES_0002)));
+		register(context, SINGLE_YUCCA_FLOWER, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AtmosphericBlocks.YUCCA_FLOWER.get())));
+
+		// Scrubland
+
+		register(context, TREES_SCRUBLAND, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH_SAND), 0.2F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL), 0.08F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_BUSH)));
+		register(context, TREES_SCRUBLAND_SNOWY, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS), 0.05F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.MORADO_BUSH_SAND_NO_FLOWERS), 0.2F), new WeightedPlacedFeature(placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL), 0.08F)), placedFeatures.getOrThrow(AtmosphericPlacedFeatures.DRY_LAUREL_BUSH)));
+		register(context, FLOWER_SCRUBLAND, Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(AtmosphericBlocks.FIRETHORN.get().defaultBlockState(), 1).add(AtmosphericBlocks.FORSYTHIA.get().defaultBlockState(), 1).build())))));
+		register(context, DRAGON_ROOTS, AtmosphericFeatures.DRAGON_ROOTS.get(), NoneFeatureConfiguration.INSTANCE);
+
+		// Hot Springs
+
+		register(context, HOT_SPRINGS_ROCK, Feature.FOREST_ROCK, new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState()));
+
+		// Generic
+
+		register(context, COARSE_DIRT, AtmosphericFeatures.COARSE_DIRT.get(), new ProbabilityFeatureConfiguration(0.1F));
+
+		register(context, BIRCH_BUSH, Feature.TREE, (new TreeConfigurationBuilder(BlockStateProvider.simple(Blocks.BIRCH_LOG), new StraightTrunkPlacer(1, 0, 0), BlockStateProvider.simple(Blocks.BIRCH_LEAVES), new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2), new TwoLayersFeatureSize(0, 0, 0))).build());
+
+		register(context, PATCH_DEAD_BUSH, Feature.RANDOM_PATCH, grassPatch(BlockStateProvider.simple(Blocks.DEAD_BUSH), 4));
+		register(context, PATCH_LARGE_FERN, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.LARGE_FERN))));
+		register(context, PATCH_CACTUS, Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(10, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(1, 3), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO))))));
+		register(context, PATCH_CACTUS_TALL, Feature.RANDOM_PATCH, FeatureUtils.simpleRandomPatchConfiguration(10, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(3, 6), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO))))));
+		register(context, PATCH_CACTUS_VERY_TALL, Feature.RANDOM_PATCH, new RandomPatchConfiguration(70, 12, 4, PlacementUtils.inlinePlaced(Feature.BLOCK_COLUMN, BlockColumnConfiguration.simple(BiasedToBottomInt.of(9, 12), BlockStateProvider.simple(Blocks.CACTUS)), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.wouldSurvive(Blocks.CACTUS.defaultBlockState(), BlockPos.ZERO))))));
 	}
 
 	public static final class Configs {

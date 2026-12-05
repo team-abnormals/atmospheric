@@ -37,7 +37,7 @@ public class AtmosphericTemplatePools {
 
 		context.register(ARID_GARDEN, templatePool(empty, "arid_garden/arid_garden", 6, processors.getOrThrow(AtmosphericProcessorLists.ARID_GARDEN)));
 		context.register(PETRIFIED_GARDEN, singleTemplatePool(empty, "arid_garden/petrified_garden/petrified_garden", 6, processors.getOrThrow(AtmosphericProcessorLists.PETRIFIED_ARID_GARDEN)));
-		context.register(ARID_GARDEN_DECOR, new StructureTemplatePool(empty, ImmutableList.of(Pair.of(StructurePoolElement.feature(features.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS.key())), 4)), Projection.RIGID));
+		context.register(ARID_GARDEN_DECOR, new StructureTemplatePool(empty, ImmutableList.of(Pair.of(StructurePoolElement.feature(features.getOrThrow(AtmosphericPlacedFeatures.BABY_YUCCA_WITH_FLOWERS)), 4)), Projection.RIGID));
 		context.register(ARID_GARDEN_SAND, new StructureTemplatePool(empty, ImmutableList.of(Pair.of(StructurePoolElement.legacy(Atmospheric.location("arid_garden/sand").toString(), processors.getOrThrow(AtmosphericProcessorLists.ARID_GARDEN_SAND_ARCHAEOLOGY)), 1)), Projection.RIGID));
 
 		context.register(KOUSA_SANCTUM, new StructureTemplatePool(empty, ImmutableList.of(Pair.of(StructurePoolElement.legacy(KOUSA_SANCTUM.location().toString(), processors.getOrThrow(ProcessorLists.MOSSIFY_70_PERCENT)), 1)), Projection.RIGID));
