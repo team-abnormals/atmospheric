@@ -21,9 +21,9 @@ import java.util.stream.Stream;
 public class AtmosphericBiomeModifiers {
 
 	public static void bootstrap(BootstrapContext<BiomeModifier> context) {
-		addFeature(context, "yucca_tree_desert", Biomes.DESERT, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.DESERT_YUCCA_TREES);
-		addFeature(context, "yucca_tree_windswept_savanna", Biomes.WINDSWEPT_SAVANNA, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.WINDSWEPT_SAVANNA_YUCCA_TREES);
-		addFeature(context, "wooded_badlands_vegetation", Biomes.WOODED_BADLANDS, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.WOODED_BADLANDS_YUCCA_TREES, AtmosphericPlacedFeatures.PATCH_AGAVE_WOODED_BADLANDS);
+		addFeature(context, "yucca_tree_desert", Biomes.DESERT, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.DESERT_YUCCA_TREES.key());
+		addFeature(context, "yucca_tree_windswept_savanna", Biomes.WINDSWEPT_SAVANNA, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.WINDSWEPT_SAVANNA_YUCCA_TREES.key());
+		addFeature(context, "wooded_badlands_vegetation", Biomes.WOODED_BADLANDS, Decoration.VEGETAL_DECORATION, AtmosphericPlacedFeatures.WOODED_BADLANDS_YUCCA_TREES.key(), AtmosphericPlacedFeatures.PATCH_AGAVE_WOODED_BADLANDS.key());
 	}
 
 	@SafeVarargs
