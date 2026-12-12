@@ -113,7 +113,7 @@ public final class AtmosphericBiomeSlices {
 				{null, null, null, null, null},
 				{null, null, null, null, null},
 				{null, null, null, null, null},
-				{null, null, null, null, SPARSE_RAINFOREST_AREA},
+				{null, null, null, SPARSE_RAINFOREST_AREA, SPARSE_RAINFOREST_AREA},
 				{SCRUBLAND_AREA, SCRUBLAND_AREA, PETRIFIED_DUNES_AREA, null, null}};
 		private final ResourceKey<Biome>[][] SHATTERED_BIOMES = new ResourceKey[][]{
 				{VANILLA, VANILLA, VANILLA, VANILLA, VANILLA},

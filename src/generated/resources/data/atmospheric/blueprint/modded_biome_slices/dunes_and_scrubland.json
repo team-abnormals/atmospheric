@@ -132206,7 +132206,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -132233,7 +132233,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -132314,7 +132314,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -132341,7 +132341,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -132476,7 +132476,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -132503,7 +132503,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -149810,7 +149810,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -149837,7 +149837,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -149972,7 +149972,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -149999,7 +149999,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -150080,7 +150080,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -150107,7 +150107,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -150188,7 +150188,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -150215,7 +150215,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -165578,7 +165578,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -165605,7 +165605,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -165686,7 +165686,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -165713,7 +165713,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -182210,7 +182210,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -182237,7 +182237,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -182372,7 +182372,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -182399,7 +182399,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -182480,7 +182480,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -182507,7 +182507,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.03,
@@ -182588,7 +182588,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -182615,7 +182615,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -200192,7 +200192,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -200219,7 +200219,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             -0.11,
@@ -200300,7 +200300,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -200327,7 +200327,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -200462,7 +200462,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
@@ -200489,7 +200489,7 @@
         }
       },
       {
-        "biome": "atmospheric:rainforest_area",
+        "biome": "atmospheric:sparse_rainforest_area",
         "parameters": {
           "continentalness": [
             0.3,
