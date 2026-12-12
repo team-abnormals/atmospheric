@@ -14,6 +14,7 @@ import net.minecraft.core.Direction.Plane;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -84,15 +85,6 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.brushableBlock(SUSPICIOUS_ARID_SAND);
 		this.brushableBlock(SUSPICIOUS_RED_ARID_SAND);
-
-//		this.blockFamily(AtmosphericBlockFamilies.ARID_SANDSTONE_FAMILY, ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.CUT_ARID_SANDSTONE_FAMILY, CUT_ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.SMOOTH_ARID_SANDSTONE_FAMILY, SMOOTH_ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.ARID_SANDSTONE_BRICKS_FAMILY, ARID_SANDSTONE_BRICK_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.RED_ARID_SANDSTONE_FAMILY, RED_ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.CUT_RED_ARID_SANDSTONE_FAMILY, CUT_RED_ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.SMOOTH_RED_ARID_SANDSTONE_FAMILY, SMOOTH_RED_ARID_SANDSTONE_VERTICAL_SLAB.get());
-//		this.blockFamily(AtmosphericBlockFamilies.RED_ARID_SANDSTONE_BRICKS_FAMILY, RED_ARID_SANDSTONE_BRICK_VERTICAL_SLAB.get());
 
 		this.blockFamily(AtmosphericBlockFamilies.ASPEN_PLANKS_FAMILY);
 		this.logBlocks(ASPEN_LOG, ASPEN_WOOD);
@@ -180,6 +172,11 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.glassPaneBlock(ARID_GLASS_PANE, ARID_GLASS);
 
 		CandleGateauBlock.getCandleGateaus().forEach((this::candleCake));
+
+		this.vanillaSlabBlock(Blocks.SANDSTONE, Blocks.SANDSTONE_SLAB, "_bottom", "_top");
+		this.vanillaSlabBlock(Blocks.CUT_SANDSTONE_SLAB, "sandstone_top");
+		this.vanillaSlabBlock(Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_SLAB, "_bottom", "_top");
+		this.vanillaSlabBlock(Blocks.CUT_RED_SANDSTONE_SLAB, "red_sandstone_top");
 	}
 
 	public void watchfulAspenLogBlocks(DeferredBlock<Block> aspenLog, DeferredBlock<Block> log, DeferredBlock<Block> wood) {

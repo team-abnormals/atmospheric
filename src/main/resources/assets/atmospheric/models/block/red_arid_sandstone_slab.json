@@ -3,6 +3,6 @@
     "textures": {
         "bottom": "atmospheric:block/red_arid_sandstone_bottom",
         "top": "atmospheric:block/red_arid_sandstone_top",
-        "side": "atmospheric:block/red_arid_sandstone"
+        "side": "atmospheric:block/red_arid_sandstone_slab"
     }
 }
