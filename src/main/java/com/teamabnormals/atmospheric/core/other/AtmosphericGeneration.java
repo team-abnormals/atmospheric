@@ -3,8 +3,10 @@ package com.teamabnormals.atmospheric.core.other;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.data.worldgen.placement.AquaticPlacements;
+import net.minecraft.data.worldgen.placement.CavePlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 
 import static com.teamabnormals.atmospheric.core.registry.datapack.AtmosphericPlacedFeatures.*;
@@ -193,6 +195,7 @@ public class AtmosphericGeneration {
 		BiomeDefaultFeatures.addDefaultFlowers(generation);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, COARSE_DIRT_LAUREL_FOREST);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_DEAD_BUSH_LAUREL_FOREST);
+		generation.addFeature(Decoration.VEGETAL_DECORATION, LAUREL_FOREST_MOSS);
 		BiomeDefaultFeatures.addForestGrass(generation);
 		BiomeDefaultFeatures.addDefaultMushrooms(generation);
 		BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
