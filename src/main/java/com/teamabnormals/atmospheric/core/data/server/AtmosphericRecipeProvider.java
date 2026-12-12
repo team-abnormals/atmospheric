@@ -6,7 +6,9 @@ import com.teamabnormals.atmospheric.core.other.AtmosphericConditions;
 import com.teamabnormals.atmospheric.core.other.tags.AtmosphericItemTags;
 import com.teamabnormals.atmospheric.core.registry.AtmosphericItems;
 import com.teamabnormals.atmospheric.integration.boatload.AtmosphericBoatTypes;
+import com.teamabnormals.atmospheric.integration.farmersdelight.FDRecipeProvider;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
 import com.teamabnormals.clayworks.core.data.server.ClayworksRecipeProvider;
 import com.teamabnormals.woodworks.core.data.server.WoodworksRecipeProvider;
@@ -343,6 +345,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		ClayworksRecipeProvider.bakingRecipe(output, BUILDING_BLOCKS, AtmosphericItemTags.SMELTS_TO_ARID_GLASS, "has_smelts_to_arid_glass", ARID_GLASS, 0.1F, 100, Atmospheric.MOD_ID);
 		ClayworksRecipeProvider.bakingRecipe(output, BUILDING_BLOCKS, ARID_GLASS, Blocks.GLASS, 0.1F, 100, Atmospheric.MOD_ID);
 		ClayworksRecipeProvider.bakingRecipe(output, DECORATIONS, ARID_GLASS_PANE, Blocks.GLASS_PANE, 0.1F, 100, Atmospheric.MOD_ID);
+
+		if (CompatUtil.farmersDelight()) FDRecipeProvider.addRecipes(output);
 	}
 
 	protected static void stainedGlassFromGlassAndDye(RecipeOutput output, ItemLike glass, ItemLike dye) {

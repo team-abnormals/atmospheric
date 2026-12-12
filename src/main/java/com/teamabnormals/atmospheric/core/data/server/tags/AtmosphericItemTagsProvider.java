@@ -28,9 +28,7 @@ public class AtmosphericItemTagsProvider extends BlueprintItemTagsProvider {
 
 	@Override
 	public void addTags(Provider provider) {
-		this.copyWoodenTags();
-		this.copyWoodworksTags();
-		this.copyLeavesTags();
+		this.copyWoodsetTags();
 
 		this.tag(COCHINEAL_FOOD).add(DRAGON_FRUIT.get()).addTag(COCHINEAL_SUPER_LOVE_FOOD);
 		this.tag(COCHINEAL_SUPER_LOVE_FOOD).add(GOLDEN_DRAGON_FRUIT.get());

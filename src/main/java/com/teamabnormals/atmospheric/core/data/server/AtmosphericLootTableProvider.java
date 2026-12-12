@@ -278,6 +278,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_ROSEWOOD_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(ROSEWOOD_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_ROSEWOOD_BOOKSHELF.get());
+			this.add(ROSEWOOD_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(ROSEWOOD_SHELF.get());
 			this.add(ROSEWOOD_LEAVES.get(), (block) -> createLeavesDrops(block, ROSEWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(MORADO_PLANKS.get());
@@ -305,6 +307,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_MORADO_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(MORADO_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_MORADO_BOOKSHELF.get());
+			this.add(MORADO_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(MORADO_SHELF.get());
 			this.add(MORADO_LEAVES.get(), (block) -> createLeavesDrops(block, MORADO_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.add(FLOWERING_MORADO_LEAF_PILE.get(), this::createLeafPileDrops);
@@ -335,6 +339,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_YUCCA_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(YUCCA_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_YUCCA_BOOKSHELF.get());
+			this.add(YUCCA_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(YUCCA_SHELF.get());
 			this.add(YUCCA_LEAVES.get(), (block) -> createLeavesDrops(block, YUCCA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(LAUREL_PLANKS.get());
@@ -362,6 +368,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_LAUREL_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(LAUREL_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_LAUREL_BOOKSHELF.get());
+			this.add(LAUREL_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(LAUREL_SHELF.get());
 			this.add(LAUREL_LEAVES.get(), (block) -> createLeavesDrops(block, LAUREL_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.add(DRY_LAUREL_LEAF_PILE.get(), this::createLeafPileDrops);
@@ -401,6 +409,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_ASPEN_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(ASPEN_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_ASPEN_BOOKSHELF.get());
+			this.add(ASPEN_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(ASPEN_SHELF.get());
 			this.add(ASPEN_LEAVES.get(), (block) -> createLeavesDrops(block, ASPEN_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 			this.add(GREEN_ASPEN_LEAVES.get(), (block) -> createLeavesDrops(block, GREEN_ASPEN_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 			this.add(GREEN_ASPEN_LEAF_PILE.get(), this::createLeafPileDrops);
@@ -432,6 +442,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_KOUSA_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(KOUSA_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_KOUSA_BOOKSHELF.get());
+			this.add(KOUSA_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(KOUSA_SHELF.get());
 			this.add(KOUSA_LEAVES.get(), (block) -> createLeavesDrops(block, KOUSA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(GRIMWOOD_PLANKS.get());
@@ -459,6 +471,8 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_GRIMWOOD_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(GRIMWOOD_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_GRIMWOOD_BOOKSHELF.get());
+			this.add(GRIMWOOD_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(GRIMWOOD_SHELF.get());
 			this.add(GRIMWOOD_LEAVES.get(), (block) -> createLeavesDrops(block, GRIMWOOD_SAPLING.get(), GRIMWOOD_LEAVES_SAPLING_CHANCES));
 		}
 

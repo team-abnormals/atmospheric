@@ -1,13 +1,13 @@
 package com.teamabnormals.atmospheric.core.registry;
 
-import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.atmospheric.common.item.*;
 import com.teamabnormals.atmospheric.core.Atmospheric;
 import com.teamabnormals.atmospheric.core.other.AtmosphericCompat;
+import com.teamabnormals.atmospheric.core.other.AtmosphericEnums;
 import com.teamabnormals.atmospheric.core.other.tags.AtmosphericBannerPatternTags;
 import com.teamabnormals.atmospheric.core.registry.datapack.AtmosphericTrimPatterns;
 import com.teamabnormals.atmospheric.integration.boatload.AtmosphericBoatTypes;
-import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
+import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
@@ -69,45 +69,38 @@ public class AtmosphericItems {
 	public static final DeferredItem<Item> DRUID_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.createItem("druid_armor_trim_smithing_template", () -> SmithingTemplateItem.createArmorTrimTemplate(AtmosphericTrimPatterns.DRUID));
 	public static final DeferredItem<Item> PETRIFIED_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.createItem("petrified_armor_trim_smithing_template", () -> SmithingTemplateItem.createArmorTrimTemplate(AtmosphericTrimPatterns.PETRIFIED));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> ROSEWOOD_BOATS = ITEMS.createBoatAndChestBoatItem("rosewood", AtmosphericBlocks.ROSEWOOD_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> ROSEWOOD_BOAT = ROSEWOOD_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> ROSEWOOD_CHEST_BOAT = ROSEWOOD_BOATS.getSecond();
+	public static final DeferredItem<Item> ROSEWOOD_BOAT = ITEMS.createItem("rosewood_boat", () -> new BoatItem(false, AtmosphericEnums.ROSEWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> ROSEWOOD_CHEST_BOAT = ITEMS.createItem("rosewood_chest_boat", () -> new BoatItem(true, AtmosphericEnums.ROSEWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> ROSEWOOD_FURNACE_BOAT = ITEMS.createItem("rosewood_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.ROSEWOOD_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_ROSEWOOD_BOAT = ITEMS.createItem("large_rosewood_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_ROSEWOOD_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> MORADO_BOATS = ITEMS.createBoatAndChestBoatItem("morado", AtmosphericBlocks.MORADO_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> MORADO_BOAT = MORADO_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> MORADO_CHEST_BOAT = MORADO_BOATS.getSecond();
+	public static final DeferredItem<Item> MORADO_BOAT = ITEMS.createItem("morado_boat", () -> new BoatItem(false, AtmosphericEnums.MORADO_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> MORADO_CHEST_BOAT = ITEMS.createItem("morado_chest_boat", () -> new BoatItem(true, AtmosphericEnums.MORADO_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> MORADO_FURNACE_BOAT = ITEMS.createItem("morado_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.MORADO_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_MORADO_BOAT = ITEMS.createItem("large_morado_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_MORADO_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> YUCCA_BOATS = ITEMS.createBoatAndChestBoatItem("yucca", AtmosphericBlocks.YUCCA_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> YUCCA_BOAT = YUCCA_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> YUCCA_CHEST_BOAT = YUCCA_BOATS.getSecond();
+	public static final DeferredItem<Item> YUCCA_BOAT = ITEMS.createItem("yucca_boat", () -> new BoatItem(false, AtmosphericEnums.YUCCA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> YUCCA_CHEST_BOAT = ITEMS.createItem("yucca_chest_boat", () -> new BoatItem(true, AtmosphericEnums.YUCCA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> YUCCA_FURNACE_BOAT = ITEMS.createItem("yucca_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.YUCCA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_YUCCA_BOAT = ITEMS.createItem("large_yucca_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_YUCCA_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> KOUSA_BOATS = ITEMS.createBoatAndChestBoatItem("kousa", AtmosphericBlocks.KOUSA_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> KOUSA_BOAT = KOUSA_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> KOUSA_CHEST_BOAT = KOUSA_BOATS.getSecond();
+	public static final DeferredItem<Item> KOUSA_BOAT = ITEMS.createItem("kousa_boat", () -> new BoatItem(false, AtmosphericEnums.KOUSA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> KOUSA_CHEST_BOAT = ITEMS.createItem("kousa_chest_boat", () -> new BoatItem(true, AtmosphericEnums.KOUSA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> KOUSA_FURNACE_BOAT = ITEMS.createItem("kousa_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.KOUSA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_KOUSA_BOAT = ITEMS.createItem("large_kousa_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_KOUSA_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> ASPEN_BOATS = ITEMS.createBoatAndChestBoatItem("aspen", AtmosphericBlocks.ASPEN_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> ASPEN_BOAT = ASPEN_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> ASPEN_CHEST_BOAT = ASPEN_BOATS.getSecond();
+	public static final DeferredItem<Item> ASPEN_BOAT = ITEMS.createItem("aspen_boat", () -> new BoatItem(false, AtmosphericEnums.ASPEN_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> ASPEN_CHEST_BOAT = ITEMS.createItem("aspen_chest_boat", () -> new BoatItem(true, AtmosphericEnums.ASPEN_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> ASPEN_FURNACE_BOAT = ITEMS.createItem("aspen_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.ASPEN_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_ASPEN_BOAT = ITEMS.createItem("large_aspen_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_ASPEN_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> LAUREL_BOATS = ITEMS.createBoatAndChestBoatItem("laurel", AtmosphericBlocks.LAUREL_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> LAUREL_BOAT = LAUREL_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> LAUREL_CHEST_BOAT = LAUREL_BOATS.getSecond();
+	public static final DeferredItem<Item> LAUREL_BOAT = ITEMS.createItem("laurel_boat", () -> new BoatItem(false, AtmosphericEnums.LAUREL_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> LAUREL_CHEST_BOAT = ITEMS.createItem("laurel_chest_boat", () -> new BoatItem(true, AtmosphericEnums.LAUREL_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> LAUREL_FURNACE_BOAT = ITEMS.createItem("laurel_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LAUREL_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_LAUREL_BOAT = ITEMS.createItem("large_laurel_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_LAUREL_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> GRIMWOOD_BOATS = ITEMS.createBoatAndChestBoatItem("grimwood", AtmosphericBlocks.GRIMWOOD_PLANKS);
-	public static final DeferredItem<BlueprintBoatItem> GRIMWOOD_BOAT = GRIMWOOD_BOATS.getFirst();
-	public static final DeferredItem<BlueprintBoatItem> GRIMWOOD_CHEST_BOAT = GRIMWOOD_BOATS.getSecond();
+	public static final DeferredItem<Item> GRIMWOOD_BOAT = ITEMS.createItem("grimwood_boat", () -> new BoatItem(false, AtmosphericEnums.GRIMWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> GRIMWOOD_CHEST_BOAT = ITEMS.createItem("grimwood_chest_boat", () -> new BoatItem(true, AtmosphericEnums.GRIMWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> GRIMWOOD_FURNACE_BOAT = ITEMS.createItem("grimwood_furnace_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.GRIMWOOD_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_GRIMWOOD_BOAT = ITEMS.createItem("large_grimwood_boat", ModList.get().isLoaded("boatload") ? AtmosphericBoatTypes.LARGE_GRIMWOOD_BOAT : () -> new Item(new Item.Properties()));
 

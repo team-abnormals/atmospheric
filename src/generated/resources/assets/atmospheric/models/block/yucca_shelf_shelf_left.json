@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_left",
+  "textures": {
+    "all": "atmospheric:block/yucca_shelf",
+    "particle": "atmospheric:block/stripped_yucca_log"
+  }
+}

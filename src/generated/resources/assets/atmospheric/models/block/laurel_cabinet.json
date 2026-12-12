@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "atmospheric:block/laurel_cabinet_front",
+    "side": "atmospheric:block/laurel_cabinet_side",
+    "top": "atmospheric:block/laurel_cabinet_top"
+  }
+}

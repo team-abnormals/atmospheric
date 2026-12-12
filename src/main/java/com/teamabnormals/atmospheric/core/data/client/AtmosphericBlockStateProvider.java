@@ -46,6 +46,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_ROSEWOOD_LOG, ROSEWOOD_HANGING_SIGNS.getFirst(), ROSEWOOD_HANGING_SIGNS.getSecond());
 		this.woodworksBlocks(ROSEWOOD_PLANKS, ROSEWOOD_BOARDS, ROSEWOOD_LADDER, ROSEWOOD_BOOKSHELF, ROSEWOOD_BEEHIVE, ROSEWOOD_CHEST, TRAPPED_ROSEWOOD_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_ROSEWOOD_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(ROSEWOOD_CABINET);
+		this.shelfBlock(ROSEWOOD_SHELF, STRIPPED_ROSEWOOD_LOG);
 		this.leafPileBlock(ROSEWOOD_LEAVES, ROSEWOOD_LEAF_PILE);
 
 		this.directionalBlock(PASSION_FRUIT_CRATE);
@@ -59,6 +61,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_MORADO_LOG, MORADO_HANGING_SIGNS);
 		this.woodworksBlocks(MORADO_PLANKS, MORADO_BOARDS, MORADO_LADDER, MORADO_BOOKSHELF, MORADO_BEEHIVE, MORADO_CHEST, TRAPPED_MORADO_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_MORADO_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(MORADO_CABINET);
+		this.shelfBlock(MORADO_SHELF, STRIPPED_MORADO_LOG);
 		this.leafPileBlock(MORADO_LEAVES, MORADO_LEAF_PILE);
 
 		this.blockFamily(AtmosphericBlockFamilies.YUCCA_PLANKS_FAMILY);
@@ -69,6 +73,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_YUCCA_LOG, YUCCA_HANGING_SIGNS);
 		this.woodworksBlocks(YUCCA_PLANKS, YUCCA_BOARDS, YUCCA_LADDER, YUCCA_BOOKSHELF, YUCCA_BEEHIVE, YUCCA_CHEST, TRAPPED_YUCCA_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_YUCCA_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(YUCCA_CABINET);
+		this.shelfBlock(YUCCA_SHELF, STRIPPED_YUCCA_LOG);
 		this.leafPileBlock(YUCCA_LEAVES, YUCCA_LEAF_PILE);
 
 		this.directionalBlock(YUCCA_CASK);
@@ -97,6 +103,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_ASPEN_LOG, ASPEN_HANGING_SIGNS);
 		this.woodworksBlocks(ASPEN_PLANKS, ASPEN_BOARDS, ASPEN_LADDER, ASPEN_BOOKSHELF, ASPEN_BEEHIVE, ASPEN_CHEST, TRAPPED_ASPEN_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_ASPEN_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(ASPEN_CABINET);
+		this.shelfBlock(ASPEN_SHELF, STRIPPED_ASPEN_LOG);
 		this.leafPileBlock(ASPEN_LEAVES, ASPEN_LEAF_PILE);
 		this.leavesBlock(GREEN_ASPEN_LEAVES);
 		this.crossBlockWithPot(GREEN_ASPEN_SAPLING, POTTED_GREEN_ASPEN_SAPLING);
@@ -113,6 +121,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_LAUREL_LOG, LAUREL_HANGING_SIGNS);
 		this.woodworksBlocks(LAUREL_PLANKS, LAUREL_BOARDS, LAUREL_LADDER, LAUREL_BOOKSHELF, LAUREL_BEEHIVE, LAUREL_CHEST, TRAPPED_LAUREL_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_LAUREL_BOOKSHELF);
+		this.cabinetBlock(LAUREL_CABINET);
+		this.shelfBlock(LAUREL_SHELF, STRIPPED_LAUREL_LOG);
 		this.leafPileBlock(LAUREL_LEAVES, LAUREL_LEAF_PILE);
 		this.leavesBlock(DRY_LAUREL_LEAVES);
 		this.crossBlockWithPot(DRY_LAUREL_SAPLING, POTTED_DRY_LAUREL_SAPLING);
@@ -131,6 +141,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_KOUSA_LOG, KOUSA_HANGING_SIGNS);
 		this.woodworksBlocks(KOUSA_PLANKS, KOUSA_BOARDS, KOUSA_LADDER, KOUSA_BOOKSHELF, KOUSA_BEEHIVE, KOUSA_CHEST, TRAPPED_KOUSA_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_KOUSA_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(KOUSA_CABINET);
+		this.shelfBlock(KOUSA_SHELF, STRIPPED_KOUSA_LOG);
 		this.leafPileBlock(KOUSA_LEAVES, KOUSA_LEAF_PILE);
 
 		this.crossBlock(HANGING_CURRANT);
@@ -148,6 +160,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(STRIPPED_GRIMWOOD_LOG, GRIMWOOD_HANGING_SIGNS);
 		this.woodworksBlocks(GRIMWOOD_PLANKS, GRIMWOOD_BOARDS, GRIMWOOD_LADDER, GRIMWOOD_BOOKSHELF, GRIMWOOD_BEEHIVE, GRIMWOOD_CHEST, TRAPPED_GRIMWOOD_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_GRIMWOOD_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(GRIMWOOD_CABINET);
+		this.shelfBlock(GRIMWOOD_SHELF, STRIPPED_GRIMWOOD_LOG);
 		this.leafPileBlock(GRIMWOOD_LEAVES, GRIMWOOD_LEAF_PILE);
 
 		this.crossBlock(GRIMWEB);

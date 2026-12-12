@@ -15,6 +15,9 @@ import com.teamabnormals.atmospheric.core.other.AtmosphericCompat;
 import com.teamabnormals.atmospheric.core.other.AtmosphericDataProcessors;
 import com.teamabnormals.atmospheric.core.registry.*;
 import com.teamabnormals.atmospheric.core.registry.helper.AtmosphericBlockSubRegistryHelper;
+import com.teamabnormals.atmospheric.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.atmospheric.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import net.minecraft.core.HolderLookup.Provider;
@@ -68,6 +71,9 @@ public class Atmospheric {
 
 		container.registerConfig(ModConfig.Type.COMMON, AtmosphericConfig.COMMON_SPEC);
 
+		if (CompatUtil.farmersDelight()) bus.register(FDIntegration.class);
+		if (CompatUtil.vanillaBackport()) bus.register(VBIntegration.class);
+
 		AtmosphericCompat.setupDates();
 	}
 
@@ -120,8 +126,6 @@ public class Atmospheric {
 		generator.addProvider(client, new AtmosphericBlockStateProvider(output, helper));
 		generator.addProvider(client, new AtmosphericItemModelProvider(output, helper));
 		generator.addProvider(client, new AtmosphericSpriteSourceProvider(output, provider, helper));
-
-		generator.addProvider(client, new GalleryItemModelProvider(MOD_ID, output, helper, provider));
 	}
 
 	public static ResourceLocation location(String path) {

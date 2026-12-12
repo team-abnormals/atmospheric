@@ -3,11 +3,12 @@ package com.teamabnormals.atmospheric.core.registry;
 import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.atmospheric.common.block.*;
 import com.teamabnormals.atmospheric.core.Atmospheric;
-import com.teamabnormals.atmospheric.core.other.AtmosphericConstants;
 import com.teamabnormals.atmospheric.core.other.AtmosphericProperties;
 import com.teamabnormals.atmospheric.core.other.AtmosphericTreeGrowers;
 import com.teamabnormals.atmospheric.core.registry.AtmosphericSoundEvents.AtmosphericSoundTypes;
 import com.teamabnormals.atmospheric.core.registry.helper.AtmosphericBlockSubRegistryHelper;
+import com.teamabnormals.atmospheric.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.atmospheric.integration.vanillabackport.VBIntegration;
 import com.teamabnormals.blueprint.common.block.*;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
@@ -15,14 +16,10 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSign
 import com.teamabnormals.blueprint.common.block.sign.BlueprintStandingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
-import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
@@ -32,8 +29,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.function.Predicate;
-
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.modLoaded;
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -70,6 +67,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> ROSEWOOD_LEAF_PILE = BLOCKS.createBlock("rosewood_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.ROSEWOOD.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> ROSEWOOD_CHEST = BLOCKS.createChestBlock("rosewood", AtmosphericProperties.ROSEWOOD.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_ROSEWOOD_CHEST = BLOCKS.createTrappedChestBlock("rosewood", AtmosphericProperties.ROSEWOOD.chest());
+	public static final DeferredBlock<Block> ROSEWOOD_CABINET = BLOCKS.createBlock("rosewood_cabinet", CompatUtil.farmersDelight() ? FDIntegration.ROSEWOOD_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> ROSEWOOD_SHELF = BLOCKS.createBlock("rosewood_shelf", CompatUtil.vanillaBackport() ? VBIntegration.ROSEWOOD_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> STRIPPED_MORADO_LOG = BLOCKS.createBlock("stripped_morado_log", () -> new RotatedPillarBlock(AtmosphericProperties.MORADO.log()));
 	public static final DeferredBlock<Block> STRIPPED_MORADO_WOOD = BLOCKS.createBlock("stripped_morado_wood", () -> new RotatedPillarBlock(AtmosphericProperties.MORADO.log()));
@@ -98,6 +97,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> MORADO_LEAF_PILE = BLOCKS.createBlock("morado_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.MORADO.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> MORADO_CHEST = BLOCKS.createChestBlock("morado", AtmosphericProperties.MORADO.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_MORADO_CHEST = BLOCKS.createTrappedChestBlock("morado", AtmosphericProperties.MORADO.chest());
+	public static final DeferredBlock<Block> MORADO_CABINET = BLOCKS.createBlock("morado_cabinet", CompatUtil.farmersDelight() ? FDIntegration.MORADO_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> MORADO_SHELF = BLOCKS.createBlock("morado_shelf", CompatUtil.vanillaBackport() ? VBIntegration.MORADO_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> FLOWERING_MORADO_LEAVES = BLOCKS.createBlock("flowering_morado_leaves", () -> new FloweringMoradoLeavesBlock(AtmosphericProperties.MORADO.leaves()));
 	public static final DeferredBlock<Block> FLOWERING_MORADO_LEAF_PILE = BLOCKS.createBlock("flowering_morado_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.MORADO.leafPile()));
@@ -225,6 +226,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> YUCCA_LEAF_PILE = BLOCKS.createBlock("yucca_leaf_pile", () -> new YuccaLeafPileBlock(AtmosphericProperties.YUCCA.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> YUCCA_CHEST = BLOCKS.createChestBlock("yucca", AtmosphericProperties.YUCCA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_YUCCA_CHEST = BLOCKS.createTrappedChestBlock("yucca", AtmosphericProperties.YUCCA.chest());
+	public static final DeferredBlock<Block> YUCCA_CABINET = BLOCKS.createBlock("yucca_cabinet", CompatUtil.farmersDelight() ? FDIntegration.YUCCA_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> YUCCA_SHELF = BLOCKS.createBlock("yucca_shelf", CompatUtil.vanillaBackport() ? VBIntegration.YUCCA_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> YUCCA_BRANCH = BLOCKS.createBlock("yucca_branch", () -> new YuccaBranchBlock(Block.Properties.ofFullCopy(Blocks.MELON_STEM).sound(AtmosphericSoundTypes.YUCCA_BRANCH).randomTicks()));
 	public static final DeferredBlock<Block> YUCCA_BUNDLE = BLOCKS.createBlock("yucca_bundle", () -> new YuccaBundleBlock(Block.Properties.ofFullCopy(Blocks.MELON).sound(AtmosphericSoundTypes.YUCCA_FRUIT).randomTicks()));
@@ -304,6 +307,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> ASPEN_LEAF_PILE = BLOCKS.createBlock("aspen_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.ASPEN.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> ASPEN_CHEST = BLOCKS.createChestBlock("aspen", AtmosphericProperties.ASPEN.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_ASPEN_CHEST = BLOCKS.createTrappedChestBlock("aspen", AtmosphericProperties.ASPEN.chest());
+	public static final DeferredBlock<Block> ASPEN_CABINET = BLOCKS.createBlock("aspen_cabinet", CompatUtil.farmersDelight() ? FDIntegration.ASPEN_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> ASPEN_SHELF = BLOCKS.createBlock("aspen_shelf", CompatUtil.vanillaBackport() ? VBIntegration.ASPEN_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> GREEN_ASPEN_LEAVES = BLOCKS.createBlock("green_aspen_leaves", () -> new LeavesBlock(AtmosphericProperties.GREEN_ASPEN.leaves()));
 	public static final DeferredBlock<Block> GREEN_ASPEN_SAPLING = BLOCKS.createBlock("green_aspen_sapling", () -> new SaplingBlock(AtmosphericTreeGrowers.GREEN_ASPEN, AtmosphericProperties.GREEN_ASPEN.sapling().sound(AtmosphericSoundTypes.ASPEN_LEAVES)));
@@ -349,6 +354,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> LAUREL_LEAF_PILE = BLOCKS.createBlock("laurel_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.LAUREL.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> LAUREL_CHEST = BLOCKS.createChestBlock("laurel", AtmosphericProperties.LAUREL.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_LAUREL_CHEST = BLOCKS.createTrappedChestBlock("laurel", AtmosphericProperties.LAUREL.chest());
+	public static final DeferredBlock<Block> LAUREL_CABINET = BLOCKS.createBlock("laurel_cabinet", CompatUtil.farmersDelight() ? FDIntegration.LAUREL_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> LAUREL_SHELF = BLOCKS.createBlock("laurel_shelf", CompatUtil.vanillaBackport() ? VBIntegration.LAUREL_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> DRY_LAUREL_LEAVES = BLOCKS.createBlock("dry_laurel_leaves", () -> new LeavesBlock(AtmosphericProperties.DRY_LAUREL.leaves()));
 	public static final DeferredBlock<Block> DRY_LAUREL_SAPLING = BLOCKS.createBlock("dry_laurel_sapling", () -> new LaurelSaplingBlock(AtmosphericTreeGrowers.DRY_LAUREL, AtmosphericTreeGrowers.DRY_LAUREL_ORANGES, AtmosphericTreeGrowers.DRY_LAUREL_BLOOD_ORANGES, AtmosphericProperties.DRY_LAUREL.sapling()));
@@ -390,6 +397,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> KOUSA_LEAF_PILE = BLOCKS.createBlock("kousa_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.KOUSA.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> KOUSA_CHEST = BLOCKS.createChestBlock("kousa", AtmosphericProperties.KOUSA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_KOUSA_CHEST = BLOCKS.createTrappedChestBlock("kousa", AtmosphericProperties.KOUSA.chest());
+	public static final DeferredBlock<Block> KOUSA_CABINET = BLOCKS.createBlock("kousa_cabinet", CompatUtil.farmersDelight() ? FDIntegration.KOUSA_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> KOUSA_SHELF = BLOCKS.createBlock("kousa_shelf", CompatUtil.vanillaBackport() ? VBIntegration.KOUSA_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> SNOWY_BAMBOO_SAPLING = BLOCKS.createBlockNoItem("snowy_bamboo_sapling", () -> new SnowyBambooSaplingBlock(Properties.of().randomTicks().instabreak().noCollission().strength(1.0F).sound(SoundType.BAMBOO_SAPLING).offsetType(OffsetType.XZ)));
 	public static final DeferredBlock<Block> SNOWY_BAMBOO = BLOCKS.createBlockNoItem("snowy_bamboo", () -> new SnowyBambooBlock(Properties.of().mapColor(MapColor.PLANT).randomTicks().instabreak().strength(1.0F).sound(SoundType.BAMBOO).noOcclusion().dynamicShape().offsetType(OffsetType.XZ)));
@@ -435,6 +444,8 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> GRIMWOOD_LEAF_PILE = BLOCKS.createBlock("grimwood_leaf_pile", () -> new LeafPileBlock(AtmosphericProperties.GRIMWOOD.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> GRIMWOOD_CHEST = BLOCKS.createChestBlock("grimwood", AtmosphericProperties.GRIMWOOD.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_GRIMWOOD_CHEST = BLOCKS.createTrappedChestBlock("grimwood", AtmosphericProperties.GRIMWOOD.chest());
+	public static final DeferredBlock<Block> GRIMWOOD_CABINET = BLOCKS.createBlock("grimwood_cabinet", CompatUtil.farmersDelight() ? FDIntegration.GRIMWOOD_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> GRIMWOOD_SHELF = BLOCKS.createBlock("grimwood_shelf", CompatUtil.vanillaBackport() ? VBIntegration.GRIMWOOD_SHELF : BlueprintShelfBlock::new);
 
 	/// //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -464,31 +475,31 @@ public class AtmosphericBlocks {
 		CreativeModeTabContentsPopulator.mod(Atmospheric.MOD_ID)
 				.tab(BUILDING_BLOCKS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), ROSEWOOD_LOG, ROSEWOOD, STRIPPED_ROSEWOOD_LOG, STRIPPED_ROSEWOOD, ROSEWOOD_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), ROSEWOOD_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), ROSEWOOD_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						ROSEWOOD_STAIRS, ROSEWOOD_SLAB, ROSEWOOD_FENCE, ROSEWOOD_FENCE_GATE, ROSEWOOD_DOOR, ROSEWOOD_TRAPDOOR, ROSEWOOD_PRESSURE_PLATE, ROSEWOOD_BUTTON,
 						MORADO_LOG, MORADO_WOOD, STRIPPED_MORADO_LOG, STRIPPED_MORADO_WOOD, MORADO_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), MORADO_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), MORADO_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						MORADO_STAIRS, MORADO_SLAB, MORADO_FENCE, MORADO_FENCE_GATE, MORADO_DOOR, MORADO_TRAPDOOR, MORADO_PRESSURE_PLATE, MORADO_BUTTON,
 						YUCCA_LOG, YUCCA_WOOD, STRIPPED_YUCCA_LOG, STRIPPED_YUCCA_WOOD, YUCCA_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), YUCCA_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), YUCCA_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						YUCCA_STAIRS, YUCCA_SLAB, YUCCA_FENCE, YUCCA_FENCE_GATE, YUCCA_DOOR, YUCCA_TRAPDOOR, YUCCA_PRESSURE_PLATE, YUCCA_BUTTON,
 						LAUREL_LOG, LAUREL_WOOD, STRIPPED_LAUREL_LOG, STRIPPED_LAUREL_WOOD, LAUREL_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), LAUREL_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), LAUREL_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						LAUREL_STAIRS, LAUREL_SLAB, LAUREL_FENCE, LAUREL_FENCE_GATE, LAUREL_DOOR, LAUREL_TRAPDOOR, LAUREL_PRESSURE_PLATE, LAUREL_BUTTON,
 						ASPEN_LOG, ASPEN_WOOD, WATCHFUL_ASPEN_LOG, WATCHFUL_ASPEN_WOOD, CRUSTOSE_LOG, CRUSTOSE_WOOD, STRIPPED_ASPEN_LOG, STRIPPED_ASPEN_WOOD, ASPEN_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), ASPEN_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), ASPEN_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						ASPEN_STAIRS, ASPEN_SLAB, ASPEN_FENCE, ASPEN_FENCE_GATE, ASPEN_DOOR, ASPEN_TRAPDOOR, ASPEN_PRESSURE_PLATE, ASPEN_BUTTON,
 						KOUSA_LOG, KOUSA_WOOD, STRIPPED_KOUSA_LOG, STRIPPED_KOUSA_WOOD, KOUSA_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), KOUSA_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), KOUSA_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						KOUSA_STAIRS, KOUSA_SLAB, KOUSA_FENCE, KOUSA_FENCE_GATE, KOUSA_DOOR, KOUSA_TRAPDOOR, KOUSA_PRESSURE_PLATE, KOUSA_BUTTON,
 						GRIMWOOD_LOG, GRIMWOOD, STRIPPED_GRIMWOOD_LOG, STRIPPED_GRIMWOOD, GRIMWOOD_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), GRIMWOOD_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), GRIMWOOD_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						GRIMWOOD_STAIRS, GRIMWOOD_SLAB, GRIMWOOD_FENCE, GRIMWOOD_FENCE_GATE, GRIMWOOD_DOOR, GRIMWOOD_TRAPDOOR, GRIMWOOD_PRESSURE_PLATE, GRIMWOOD_BUTTON)
 				.addItemsAfter(of(Blocks.CUT_RED_SANDSTONE_SLAB),
@@ -516,8 +527,7 @@ public class AtmosphericBlocks {
 						LAUREL_SIGNS.getFirst(), LAUREL_HANGING_SIGNS.getFirst(),
 						ASPEN_SIGNS.getFirst(), ASPEN_HANGING_SIGNS.getFirst(),
 						KOUSA_SIGNS.getFirst(), KOUSA_HANGING_SIGNS.getFirst(),
-						GRIMWOOD_SIGNS.getFirst(), GRIMWOOD_HANGING_SIGNS.getFirst()
-				)
+						GRIMWOOD_SIGNS.getFirst(), GRIMWOOD_HANGING_SIGNS.getFirst())
 				.addItemsAfter(of(Blocks.SUSPICIOUS_SAND), SUSPICIOUS_ARID_SAND, SUSPICIOUS_RED_ARID_SAND)
 				.tab(NATURAL_BLOCKS)
 				.addItemsBefore(of(Blocks.DIRT_PATH), CRUSTOSE)
@@ -536,27 +546,27 @@ public class AtmosphericBlocks {
 				.addItemsAfter(of(Blocks.COBWEB), GRIMWEB)
 				.addItemsBefore(of(Blocks.OAK_LEAVES), CURRANT_STALK, CURRANT_STALK_BUNDLE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), ROSEWOOD_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), ROSEWOOD_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), ROSEWOOD_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), MORADO_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), MORADO_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), MORADO_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), FLOWERING_MORADO_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), FLOWERING_MORADO_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), FLOWERING_MORADO_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), YUCCA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), YUCCA_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), YUCCA_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), LAUREL_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), LAUREL_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), LAUREL_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), DRY_LAUREL_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), DRY_LAUREL_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), DRY_LAUREL_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), ASPEN_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), ASPEN_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), ASPEN_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), GREEN_ASPEN_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), GREEN_ASPEN_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), GREEN_ASPEN_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), KOUSA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), KOUSA_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), KOUSA_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), CURRANT_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), CURRANT_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), CURRANT_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), GRIMWOOD_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), GRIMWOOD_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), GRIMWOOD_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA), ROSEWOOD_SAPLING, MORADO_SAPLING, YUCCA_SAPLING, LAUREL_SAPLING, DRY_LAUREL_SAPLING, ASPEN_SAPLING, GREEN_ASPEN_SAPLING, KOUSA_SAPLING, CURRANT_SEEDLING, GRIMWOOD_SAPLING)
 				.addItemsAfter(of(Blocks.HONEY_BLOCK), ALOE_GEL_BLOCK)
 				.tab(COLORED_BLOCKS)
@@ -565,26 +575,16 @@ public class AtmosphericBlocks {
 				.tab(REDSTONE_BLOCKS)
 				.addItemsAfter(of(Blocks.HONEY_BLOCK), ALOE_GEL_BLOCK);
 
-		CreativeModeTabContentsPopulator.mod("woodworks_1")
+		CreativeModeTabContentsPopulator.mod(CompatUtil.WOODWORKS + Atmospheric.MOD_ID)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(AtmosphericConstants.BAMBOO_LADDER), ROSEWOOD_LADDER, MORADO_LADDER, YUCCA_LADDER, LAUREL_LADDER, ASPEN_LADDER, KOUSA_LADDER, GRIMWOOD_LADDER)
-				.addItemsBefore(ofID(AtmosphericConstants.BAMBOO_BEEHIVE), ROSEWOOD_BEEHIVE, MORADO_BEEHIVE, YUCCA_BEEHIVE, LAUREL_BEEHIVE, ASPEN_BEEHIVE, KOUSA_BEEHIVE, GRIMWOOD_BEEHIVE)
-				.addItemsBefore(ofID(AtmosphericConstants.BAMBOO_BOOKSHELF), ROSEWOOD_BOOKSHELF, CHISELED_ROSEWOOD_BOOKSHELF, MORADO_BOOKSHELF, CHISELED_MORADO_BOOKSHELF, YUCCA_BOOKSHELF, CHISELED_YUCCA_BOOKSHELF, LAUREL_BOOKSHELF, CHISELED_LAUREL_BOOKSHELF, ASPEN_BOOKSHELF, CHISELED_ASPEN_BOOKSHELF, KOUSA_BOOKSHELF, CHISELED_KOUSA_BOOKSHELF, GRIMWOOD_BOOKSHELF, CHISELED_GRIMWOOD_BOOKSHELF)
-				.addItemsBefore(ofID(AtmosphericConstants.BAMBOO_CLOSET), ROSEWOOD_CHEST, MORADO_CHEST, YUCCA_CHEST, LAUREL_CHEST, ASPEN_CHEST, KOUSA_CHEST, GRIMWOOD_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), ROSEWOOD_LADDER, MORADO_LADDER, YUCCA_LADDER, LAUREL_LADDER, ASPEN_LADDER, KOUSA_LADDER, GRIMWOOD_LADDER)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), ROSEWOOD_BEEHIVE, MORADO_BEEHIVE, YUCCA_BEEHIVE, LAUREL_BEEHIVE, ASPEN_BEEHIVE, KOUSA_BEEHIVE, GRIMWOOD_BEEHIVE)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), ROSEWOOD_BOOKSHELF, CHISELED_ROSEWOOD_BOOKSHELF, MORADO_BOOKSHELF, CHISELED_MORADO_BOOKSHELF, YUCCA_BOOKSHELF, CHISELED_YUCCA_BOOKSHELF, LAUREL_BOOKSHELF, CHISELED_LAUREL_BOOKSHELF, ASPEN_BOOKSHELF, CHISELED_ASPEN_BOOKSHELF, KOUSA_BOOKSHELF, CHISELED_KOUSA_BOOKSHELF, GRIMWOOD_BOOKSHELF, CHISELED_GRIMWOOD_BOOKSHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), ROSEWOOD_CHEST, MORADO_CHEST, YUCCA_CHEST, LAUREL_CHEST, ASPEN_CHEST, KOUSA_CHEST, GRIMWOOD_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), ROSEWOOD_SHELF, MORADO_SHELF, YUCCA_SHELF, LAUREL_SHELF, ASPEN_SHELF, KOUSA_SHELF, GRIMWOOD_SHELF)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(AtmosphericConstants.TRAPPED_BAMBOO_CLOSET), TRAPPED_ROSEWOOD_CHEST, TRAPPED_MORADO_CHEST, TRAPPED_YUCCA_CHEST, TRAPPED_LAUREL_CHEST, TRAPPED_ASPEN_CHEST, TRAPPED_KOUSA_CHEST, TRAPPED_GRIMWOOD_CHEST);
+				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_ROSEWOOD_CHEST, TRAPPED_MORADO_CHEST, TRAPPED_YUCCA_CHEST, TRAPPED_LAUREL_CHEST, TRAPPED_ASPEN_CHEST, TRAPPED_KOUSA_CHEST, TRAPPED_GRIMWOOD_CHEST)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), ROSEWOOD_CABINET, MORADO_CABINET, YUCCA_CABINET, LAUREL_CABINET, ASPEN_CABINET, KOUSA_CABINET, GRIMWOOD_CABINET);
 	}
-
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, ItemLike fallback, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) ? of(BuiltInRegistries.ITEM.get(location)) : of(fallback)).test(stack);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(BuiltInRegistries.ITEM.get(location)).test(stack));
-	}
-
 }
