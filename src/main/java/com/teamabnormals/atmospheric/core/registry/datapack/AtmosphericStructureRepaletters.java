@@ -68,8 +68,8 @@ public final class AtmosphericStructureRepaletters {
 		context.register(SCRUBLAND_VILLAGE_LADDERS, repalette().repaletters(simple(Blocks.LADDER, AtmosphericBlocks.LAUREL_LADDER.get())).select(scrublandVillage));
 		context.register(SCRUBLAND_VILLAGE_BOOKSHELVES, repalette().repaletters(simple(Blocks.BOOKSHELF, AtmosphericBlocks.LAUREL_BOOKSHELF.get())).select(scrublandVillage));
 		context.register(SCRUBLAND_VILLAGE_CHESTS, repalette().repaletters(weighted(Blocks.CHEST,
-				WeightedEntry.wrap(AtmosphericBlocks.LAUREL_CHEST.get(), 1),
-				WeightedEntry.wrap(AtmosphericBlocks.MORADO_CHEST.get(), 1))
+				WeightedEntry.wrap(AtmosphericBlocks.LAUREL_CHEST.get().defaultBlockState(), 1),
+				WeightedEntry.wrap(AtmosphericBlocks.MORADO_CHEST.get().defaultBlockState(), 1))
 		).select(scrublandVillage));
 	}
 

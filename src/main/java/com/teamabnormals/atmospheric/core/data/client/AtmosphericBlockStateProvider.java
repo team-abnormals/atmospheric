@@ -36,7 +36,7 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 	@Override
 	protected void registerStatesAndModels() {
 		this.blockFamily(AtmosphericBlockFamilies.DOLERITE_FAMILY);
-		this.blockFamily(AtmosphericBlockFamilies.POLISHED_DOLERITE_FAMILY);
+		this.blockFamily(AtmosphericBlockFamilies.POLISHED_DOLERITE_FAMILY, true);
 
 		this.blockFamily(AtmosphericBlockFamilies.ROSEWOOD_PLANKS_FAMILY);
 		this.logBlocks(ROSEWOOD_LOG, ROSEWOOD);
@@ -248,18 +248,6 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 
 	public BlockModelBuilder glassPaneBlock(String name, String suffix) {
 		return models().getBuilder(name + "_" + suffix).parent(new UncheckedModelFile(ResourceLocation.withDefaultNamespace("block/template_glass_pane_" + suffix)));
-	}
-
-	@Override
-	public void slabBlock(Block block, Block slab) {
-		if (slab instanceof SlabBlock slabBlock && (slabBlock == POLISHED_DOLERITE_SLAB.get() || slabBlock == ARID_SANDSTONE_SLAB.get() || slabBlock == RED_ARID_SANDSTONE_SLAB.get() || slabBlock == CUT_ARID_SANDSTONE_SLAB.get() || slabBlock == CUT_RED_ARID_SANDSTONE_SLAB.get())) {
-			ResourceLocation side = blockTexture(slab);
-			ResourceLocation full = blockTexture(block);
-			this.slabBlock(slabBlock, models().slab(name(slab), side, full, full), models().slabTop(name(slab) + "_top", side, full, full), models().cubeColumn(name(slab) + "_double", side, full));
-			this.blockItem(slab);
-		} else {
-			super.slabBlock(block, slab);
-		}
 	}
 
 	public void candleCake(CandleGateauBlock block) {
