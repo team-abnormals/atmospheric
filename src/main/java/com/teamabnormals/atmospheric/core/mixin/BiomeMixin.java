@@ -1,6 +1,7 @@
 package com.teamabnormals.atmospheric.core.mixin;
 
 import com.teamabnormals.atmospheric.core.registry.AtmosphericBlocks;
+import com.teamabnormals.atmospheric.integration.vanillabackport.VBIntegration;
 import com.teamabnormals.blueprint.core.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -34,11 +35,20 @@ public abstract class BiomeMixin {
 				}
 
 				if (state.isAir() || state.is(BlockTags.REPLACEABLE)) {
-					BlockState belowState = level.getBlockState(pos.below());
-					Block newBlock = belowState.is(Blocks.CACTUS) ? AtmosphericBlocks.SNOWY_CACTUS.get() : belowState.is(AtmosphericBlocks.BARREL_CACTUS.get()) ? AtmosphericBlocks.SNOWY_BARREL_CACTUS.get() : null;
+					BlockPos belowPos = pos.below();
+					BlockState belowState = level.getBlockState(belowPos);
 
+					if (VBIntegration.shouldGenerateCactusFlowers() && VBIntegration.isCactusFlower(belowState)) {
+						if (level instanceof WorldGenLevel worldgenLevel) {
+							worldgenLevel.setBlock(belowPos, BlockUtil.transferAllBlockStates(belowState, AtmosphericBlocks.SNOWY_CACTUS_FLOWER.get().defaultBlockState()), 3);
+						}
+						belowPos = belowPos.below();
+						belowState = level.getBlockState(belowPos);
+					}
+
+					Block newBlock = belowState.is(Blocks.CACTUS) ? AtmosphericBlocks.SNOWY_CACTUS.get() : belowState.is(AtmosphericBlocks.BARREL_CACTUS.get()) ? AtmosphericBlocks.SNOWY_BARREL_CACTUS.get() : null;
 					if (newBlock != null && level instanceof WorldGenLevel worldgenLevel) {
-						worldgenLevel.setBlock(pos.below(), BlockUtil.transferAllBlockStates(belowState, newBlock.defaultBlockState()), 3);
+						worldgenLevel.setBlock(belowPos, BlockUtil.transferAllBlockStates(belowState, newBlock.defaultBlockState()), 3);
 					}
 				}
 			}

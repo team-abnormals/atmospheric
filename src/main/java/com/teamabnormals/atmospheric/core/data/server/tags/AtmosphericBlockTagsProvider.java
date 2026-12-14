@@ -1,6 +1,5 @@
 package com.teamabnormals.atmospheric.core.data.server.tags;
 
-import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
 import com.teamabnormals.atmospheric.common.block.CandleGateauBlock;
 import com.teamabnormals.atmospheric.core.Atmospheric;
 import com.teamabnormals.atmospheric.core.other.AtmosphericConstants;
@@ -161,7 +160,7 @@ public class AtmosphericBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(ROSEWOOD_SHELF.get(), MORADO_SHELF.get(), YUCCA_SHELF.get(), KOUSA_SHELF.get(), ASPEN_SHELF.get(), GRIMWOOD_SHELF.get(), LAUREL_SHELF.get());
 		this.tag(BlueprintBlockTags.LEAF_PILES).add(ROSEWOOD_LEAF_PILE.get(), MORADO_LEAF_PILE.get(), FLOWERING_MORADO_LEAF_PILE.get(), YUCCA_LEAF_PILE.get(), KOUSA_LEAF_PILE.get(), ASPEN_LEAF_PILE.get(), GREEN_ASPEN_LEAF_PILE.get(), GRIMWOOD_LEAF_PILE.get(), LAUREL_LEAF_PILE.get(), DRY_LAUREL_LEAF_PILE.get(), CURRANT_LEAF_PILE.get());
 
-		this.tag(ModBlockTags.SUPPORT_OVERRIDE_CACTUS_FLOWER).add(SNOWY_CACTUS_FLOWER.get());
+		this.tag(SUPPORT_OVERRIDE_CACTUS_FLOWER).add(SNOWY_CACTUS_FLOWER.get());
 
 		this.tag(Tags.Blocks.SANDS_COLORLESS).add(ARID_SAND.get());
 		this.tag(Tags.Blocks.SANDSTONE_UNCOLORED_BLOCKS).add(ARID_SANDSTONE.get(), CUT_ARID_SANDSTONE.get(), CHISELED_ARID_SANDSTONE.get(), SMOOTH_ARID_SANDSTONE.get());

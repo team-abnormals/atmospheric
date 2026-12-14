@@ -1,4 +1,4 @@
-package com.teamabnormals.atmospheric.common.block;
+package com.teamabnormals.atmospheric.integration.vanillabackport;
 
 import com.blackgear.vanillabackport.common.level.blocks.CactusFlowerBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;

@@ -35,6 +35,8 @@ public class AtmosphericBlockTags {
 
 	public static final TagKey<Block> MINEABLE_WITH_KNIFE = TagUtil.blockTag("farmersdelight", "mineable/knife");
 
+	public static final TagKey<Block> SUPPORT_OVERRIDE_CACTUS_FLOWER = TagUtil.blockTag("minecraft", "support_override_cactus_flower");
+
 	private static TagKey<Block> blockTag(String name) {
 		return TagUtil.blockTag(Atmospheric.MOD_ID, name);
 	}
