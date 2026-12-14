@@ -16,13 +16,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.*;
 import net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Function;
 
@@ -168,6 +168,8 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.directionalBlockSharedSide(GOLDEN_DRAGON_FRUIT_CRATE, DRAGON_FRUIT_CRATE);
 		this.dragonRoots(DRAGON_ROOTS);
 
+		this.crossBlockNoItem(SNOWY_CACTUS_FLOWER);
+
 		this.block(ARID_GLASS);
 		this.glassPaneBlock(ARID_GLASS_PANE, ARID_GLASS);
 
@@ -280,5 +282,9 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 
 	public void flowerPotBlock(DeferredBlock<Block> flowerPot) {
 		this.flowerPotBlock(flowerPot, blockTexture(flowerPot.get()));
+	}
+
+	public void crossBlockNoItem(DeferredHolder<Block, ?> cross) {
+		this.simpleBlock(cross.get(), models().cross(name(cross.get()), blockTexture(cross.get())));
 	}
 }

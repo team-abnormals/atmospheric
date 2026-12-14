@@ -1,5 +1,6 @@
 package com.teamabnormals.atmospheric.core.data.server.tags;
 
+import com.blackgear.vanillabackport.core.data.tags.ModBlockTags;
 import com.teamabnormals.atmospheric.common.block.CandleGateauBlock;
 import com.teamabnormals.atmospheric.core.Atmospheric;
 import com.teamabnormals.atmospheric.core.other.AtmosphericConstants;
@@ -79,6 +80,7 @@ public class AtmosphericBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlockTags.FLOWER_POTS).add(POTTED_ROSEWOOD_SAPLING.get(), POTTED_MORADO_SAPLING.get(), POTTED_YUCCA_SAPLING.get(), POTTED_KOUSA_SAPLING.get(), POTTED_ASPEN_SAPLING.get(), POTTED_GREEN_ASPEN_SAPLING.get(), POTTED_GRIMWOOD_SAPLING.get(), POTTED_LAUREL_SAPLING.get(), POTTED_DRY_LAUREL_SAPLING.get(), POTTED_WARM_MONKEY_BRUSH.get(), POTTED_HOT_MONKEY_BRUSH.get(), POTTED_SCALDING_MONKEY_BRUSH.get(), POTTED_WATER_HYACINTH.get(), POTTED_YUCCA_FLOWER.get(), POTTED_BARREL_CACTUS.get(), POTTED_ALOE_VERA.get(), POTTED_GILIA.get(), POTTED_CURRANT_SEEDLING.get(), POTTED_SNOWY_CACTUS.get(), POTTED_SNOWY_BARREL_CACTUS.get(), POTTED_SNOWY_BAMBOO.get(), POTTED_AGAVE.get(), POTTED_GOLDEN_GROWTHS.get(), POTTED_FIRETHORN.get(), POTTED_FORSYTHIA.get());
 		this.tag(BlockTags.FLOWERS).add(FLOWERING_MORADO_LEAVES.get());
 		this.tag(BlockTags.GUARDED_BY_PIGLINS).add(SHIMMERING_PASSION_FRUIT_CRATE.get(), GOLDEN_DRAGON_FRUIT_CRATE.get());
+		this.tag(BlockTags.WALL_POST_OVERRIDE).add(SNOWY_CACTUS_FLOWER.get());
 		this.tag(BlockTags.LEAVES).add(ROSEWOOD_LEAVES.get(), MORADO_LEAVES.get(), FLOWERING_MORADO_LEAVES.get(), YUCCA_LEAVES.get(), KOUSA_LEAVES.get(), ASPEN_LEAVES.get(), GREEN_ASPEN_LEAVES.get(), GRIMWOOD_LEAVES.get(), LAUREL_LEAVES.get(), DRY_LAUREL_LEAVES.get(), CURRANT_LEAVES.get());
 		this.tag(BlockTags.LOGS_THAT_BURN).addTags(ROSEWOOD_LOGS, MORADO_LOGS, YUCCA_LOGS, ASPEN_LOGS, KOUSA_LOGS, GRIMWOOD_LOGS, LAUREL_LOGS);
 		this.tag(BlockTags.PLANKS).add(ROSEWOOD_PLANKS.get(), MORADO_PLANKS.get(), YUCCA_PLANKS.get(), KOUSA_PLANKS.get(), ASPEN_PLANKS.get(), GRIMWOOD_PLANKS.get(), LAUREL_PLANKS.get());
@@ -158,6 +160,8 @@ public class AtmosphericBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(ROSEWOOD_CABINET.get(), MORADO_CABINET.get(), YUCCA_CABINET.get(), KOUSA_CABINET.get(), ASPEN_CABINET.get(), GRIMWOOD_CABINET.get(), LAUREL_CABINET.get());
 		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(ROSEWOOD_SHELF.get(), MORADO_SHELF.get(), YUCCA_SHELF.get(), KOUSA_SHELF.get(), ASPEN_SHELF.get(), GRIMWOOD_SHELF.get(), LAUREL_SHELF.get());
 		this.tag(BlueprintBlockTags.LEAF_PILES).add(ROSEWOOD_LEAF_PILE.get(), MORADO_LEAF_PILE.get(), FLOWERING_MORADO_LEAF_PILE.get(), YUCCA_LEAF_PILE.get(), KOUSA_LEAF_PILE.get(), ASPEN_LEAF_PILE.get(), GREEN_ASPEN_LEAF_PILE.get(), GRIMWOOD_LEAF_PILE.get(), LAUREL_LEAF_PILE.get(), DRY_LAUREL_LEAF_PILE.get(), CURRANT_LEAF_PILE.get());
+
+		this.tag(ModBlockTags.SUPPORT_OVERRIDE_CACTUS_FLOWER).add(SNOWY_CACTUS_FLOWER.get());
 
 		this.tag(Tags.Blocks.SANDS_COLORLESS).add(ARID_SAND.get());
 		this.tag(Tags.Blocks.SANDSTONE_UNCOLORED_BLOCKS).add(ARID_SANDSTONE.get(), CUT_ARID_SANDSTONE.get(), CHISELED_ARID_SANDSTONE.get(), SMOOTH_ARID_SANDSTONE.get());

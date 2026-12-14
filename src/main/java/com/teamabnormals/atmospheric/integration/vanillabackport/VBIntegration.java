@@ -2,6 +2,8 @@ package com.teamabnormals.atmospheric.integration.vanillabackport;
 
 import com.blackgear.vanillabackport.common.level.blocks.ShelfBlock;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
+import com.teamabnormals.atmospheric.common.block.SnowyCactusFlowerBlock;
 import com.teamabnormals.atmospheric.core.other.AtmosphericProperties;
 import com.teamabnormals.atmospheric.core.registry.AtmosphericBlocks;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +20,8 @@ public class VBIntegration {
 	public static final Supplier<Block> GRIMWOOD_SHELF = () -> new ShelfBlock(AtmosphericProperties.GRIMWOOD.shelf());
 	public static final Supplier<Block> LAUREL_SHELF = () -> new ShelfBlock(AtmosphericProperties.LAUREL.shelf());
 	public static final Supplier<Block> YUCCA_SHELF = () -> new ShelfBlock(AtmosphericProperties.YUCCA.shelf());
+
+	public static final Supplier<Block> SNOWY_CACTUS_FLOWER = () -> new SnowyCactusFlowerBlock(Block.Properties.ofFullCopy(ModBlocks.CACTUS_FLOWER.get()));
 
 	@SubscribeEvent
 	public static void addBlockEntityTypes(BlockEntityTypeAddBlocksEvent event) {
