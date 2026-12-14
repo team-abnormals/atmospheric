@@ -19,7 +19,6 @@ import com.teamabnormals.atmospheric.integration.farmersdelight.FDIntegration;
 import com.teamabnormals.atmospheric.integration.vanillabackport.VBIntegration;
 import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
-import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;

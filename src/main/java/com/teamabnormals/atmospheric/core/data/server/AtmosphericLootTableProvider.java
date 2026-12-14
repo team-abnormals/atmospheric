@@ -1,6 +1,5 @@
 package com.teamabnormals.atmospheric.core.data.server;
 
-import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.atmospheric.common.block.*;
 import com.teamabnormals.atmospheric.common.block.state.properties.DragonRootsStage;
@@ -133,7 +132,6 @@ public class AtmosphericLootTableProvider extends LootTableProvider {
 			this.add(BARREL_CACTUS.get(), this::createBarrelCactusDrops);
 			this.add(SNOWY_BARREL_CACTUS.get(), this::createBarrelCactusDrops);
 			this.dropOther(SNOWY_CACTUS.get(), Blocks.CACTUS);
-			this.dropOther(SNOWY_CACTUS_FLOWER.get(), ModBlocks.CACTUS_FLOWER.get());
 			this.dropSelf(BARREL_CACTUS_BATCH.get());
 			this.dropPottedContents(POTTED_BARREL_CACTUS.get());
 			this.dropPottedContents(POTTED_SNOWY_CACTUS.get());

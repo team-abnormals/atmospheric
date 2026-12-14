@@ -271,7 +271,6 @@ public class AtmosphericBlocks {
 	public static final DeferredBlock<Block> POTTED_SNOWY_BARREL_CACTUS = BLOCKS.createBlockNoItem("potted_snowy_barrel_cactus", () -> new SnowyFlowerPotBlock(SNOWY_BARREL_CACTUS.get(), () -> BARREL_CACTUS.get(), Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));
 	public static final DeferredBlock<Block> SNOWY_CACTUS = BLOCKS.createBlockNoItem("snowy_cactus", () -> new SnowyCactusBlock(Block.Properties.ofFullCopy(Blocks.CACTUS)));
 	public static final DeferredBlock<Block> POTTED_SNOWY_CACTUS = BLOCKS.createBlockNoItem("potted_snowy_cactus", () -> new SnowyFlowerPotBlock(SNOWY_CACTUS.get(), () -> Blocks.CACTUS, Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));
-	public static final DeferredBlock<Block> SNOWY_CACTUS_FLOWER = BLOCKS.createBlockNoItem("snowy_cactus_flower", CompatUtil.vanillaBackport() ? VBIntegration.SNOWY_CACTUS_FLOWER : () -> new Block(Block.Properties.of()));
 
 	public static final DeferredBlock<Block> YUCCA_CASK = BLOCKS.createBlock("yucca_cask", () -> new BlueprintDirectionalBlock(Block.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5F).sound(SoundType.WOOD).ignitedByLava()));
 	public static final DeferredBlock<Block> ROASTED_YUCCA_CASK = BLOCKS.createBlock("roasted_yucca_cask", () -> new BlueprintDirectionalBlock(Block.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(1.5F).sound(SoundType.WOOD).ignitedByLava()));

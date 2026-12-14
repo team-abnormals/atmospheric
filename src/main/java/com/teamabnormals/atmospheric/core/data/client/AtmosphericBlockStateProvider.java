@@ -168,8 +168,6 @@ public class AtmosphericBlockStateProvider extends BlueprintBlockStateProvider {
 		this.directionalBlockSharedSide(GOLDEN_DRAGON_FRUIT_CRATE, DRAGON_FRUIT_CRATE);
 		this.dragonRoots(DRAGON_ROOTS);
 
-		this.crossBlockNoItem(SNOWY_CACTUS_FLOWER);
-
 		this.block(ARID_GLASS);
 		this.glassPaneBlock(ARID_GLASS_PANE, ARID_GLASS);
 

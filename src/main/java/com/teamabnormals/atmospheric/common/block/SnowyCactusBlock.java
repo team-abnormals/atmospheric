@@ -1,9 +1,6 @@
 package com.teamabnormals.atmospheric.common.block;
 
-import com.teamabnormals.atmospheric.core.registry.AtmosphericBlocks;
-import com.teamabnormals.atmospheric.integration.vanillabackport.VBIntegration;
 import com.teamabnormals.blueprint.core.util.BlockUtil;
-import com.teamabnormals.blueprint.core.util.CompatUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -31,15 +28,6 @@ public class SnowyCactusBlock extends CactusBlock {
 			}
 
 			int age = state.getValue(AGE);
-
-			if (CompatUtil.vanillaBackport() && VBIntegration.shouldGenerateCactusFlowers()) {
-				if (age == 8 && this.canSurvive(this.defaultBlockState(), level, abovePos)) {
-					double flowerChance = height >= 3 ? 0.25 : 0.1;
-					if (random.nextDouble() <= flowerChance) {
-						level.setBlockAndUpdate(abovePos, AtmosphericBlocks.SNOWY_CACTUS_FLOWER.get().defaultBlockState());
-					}
-				}
-			}
 
 			if (height < 3) {
 				if (CommonHooks.canCropGrow(level, abovePos, state, true)) {
