@@ -68,8 +68,6 @@ public class AtmosphericItemTagsProvider extends BlueprintItemTagsProvider {
 		this.tag(ItemTags.TRIM_TEMPLATES).add(APOSTLE_ARMOR_TRIM_SMITHING_TEMPLATE.get(), DRUID_ARMOR_TRIM_SMITHING_TEMPLATE.get(), PETRIFIED_ARMOR_TRIM_SMITHING_TEMPLATE.get());
 		this.tag(ItemTags.TRIM_MATERIALS).add(CARMINE_HUSK.get());
 
-		this.copy(Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
-		this.copy(Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
 		this.copy(Tags.Blocks.SANDS_COLORLESS, Tags.Items.SANDS_COLORLESS);
 		this.copy(Tags.Blocks.SANDSTONE_UNCOLORED_BLOCKS, Tags.Items.SANDSTONE_UNCOLORED_BLOCKS);
 		this.copy(Tags.Blocks.SANDSTONE_UNCOLORED_STAIRS, Tags.Items.SANDSTONE_UNCOLORED_STAIRS);
@@ -82,7 +80,6 @@ public class AtmosphericItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(Tags.Blocks.GLASS_BLOCKS_COLORLESS, Tags.Items.GLASS_BLOCKS_COLORLESS);
 		this.copy(Tags.Blocks.GLASS_PANES_COLORLESS, Tags.Items.GLASS_PANES_COLORLESS);
 		this.copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
-		this.tag(Tags.Items.BOOKSHELVES).add(ROSEWOOD_BOOKSHELF.get().asItem(), MORADO_BOOKSHELF.get().asItem(), YUCCA_BOOKSHELF.get().asItem(), KOUSA_BOOKSHELF.get().asItem(), ASPEN_BOOKSHELF.get().asItem(), GRIMWOOD_BOOKSHELF.get().asItem(), LAUREL_BOOKSHELF.get().asItem());
 		this.tag(Tags.Items.FOODS_FRUIT).addTags(FOODS_PASSION_FRUIT, FOODS_DRAGON_FRUIT, FOODS_ORANGE).add(AtmosphericItems.BLOOD_ORANGE.get(), YUCCA_FRUIT.get(), ROASTED_YUCCA_FRUIT.get(), SHIMMERING_PASSION_FRUIT.get(), GOLDEN_DRAGON_FRUIT.get());
 		this.tag(Tags.Items.FOODS_BERRY).addTag(FOODS_CURRANT);
 		this.tag(Tags.Items.FOODS_GOLDEN).add(SHIMMERING_PASSION_FRUIT.get(), GOLDEN_DRAGON_FRUIT.get());

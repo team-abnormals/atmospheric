@@ -1,5 +1,7 @@
 * Added support for Vanilla Backport's Shelves
-* Added support for Farmer's Delight's Cabinets
+* Added support for Farmer's Delight's Cabinets 
+  * Wood variant Cabinets for Farmer's Delight compatibility will be relocating from Abnormals Delight into their respective mods, so that all woodset additions are together, and easier to access and iterate upon wood textures, palettes, and features internally 
+  * Abnormals Delight will be updated to remove its cabinets and map existing ones to the new ones once this is complete
 * Updated Boatload support
 * Added many new block sounds 
 * Added unique water tints to every biome

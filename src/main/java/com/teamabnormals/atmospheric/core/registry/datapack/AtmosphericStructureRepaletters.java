@@ -75,17 +75,17 @@ public final class AtmosphericStructureRepaletters {
 
 	public static void applyConditions(BiConsumer<ResourceKey<?>, ICondition> builder) {
 		builder.accept(YUCCA_DESERT_VILLAGES, AtmosphericConditions.YUCCA_DESERT_VILLAGES);
-		builder.accept(YUCCA_DESERT_VILLAGE_LADDERS, compat(AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_LADDERS_IN_VILLAGES));
-		builder.accept(YUCCA_DESERT_VILLAGE_BOOKSHELVES, compat(AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_BOOKSHELVES_IN_VILLAGES));
-		builder.accept(YUCCA_DESERT_VILLAGE_CHESTS, compat(AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_CHESTS_IN_VILLAGES));
+		builder.accept(YUCCA_DESERT_VILLAGE_LADDERS, compat(Atmospheric.MOD_ID, AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_LADDERS_IN_VILLAGES));
+		builder.accept(YUCCA_DESERT_VILLAGE_BOOKSHELVES, compat(Atmospheric.MOD_ID, AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_BOOKSHELVES_IN_VILLAGES));
+		builder.accept(YUCCA_DESERT_VILLAGE_CHESTS, compat(Atmospheric.MOD_ID, AtmosphericConditions.YUCCA_DESERT_VILLAGES, WOODEN_CHESTS_IN_VILLAGES));
 
 		builder.accept(GRIMWOOD_ANCIENT_CITIES, AtmosphericConditions.GRIMWOOD_ANCIENT_CITIES);
-		builder.accept(GRIMWOOD_ANCIENT_CITY_LADDERS, compat(AtmosphericConditions.GRIMWOOD_ANCIENT_CITIES, WOODEN_LADDERS_IN_VILLAGES));
-		builder.accept(GRIMWOOD_ANCIENT_CITY_CHESTS, compat(AtmosphericConditions.GRIMWOOD_ANCIENT_CITIES, WOODEN_CHESTS_IN_VILLAGES));
+		builder.accept(GRIMWOOD_ANCIENT_CITY_LADDERS, compat(Atmospheric.MOD_ID, AtmosphericConditions.GRIMWOOD_ANCIENT_CITIES, WOODEN_LADDERS_IN_VILLAGES));
+		builder.accept(GRIMWOOD_ANCIENT_CITY_CHESTS, compat(Atmospheric.MOD_ID, AtmosphericConditions.GRIMWOOD_ANCIENT_CITIES, WOODEN_CHESTS_IN_VILLAGES));
 
-		builder.accept(SCRUBLAND_VILLAGE_LADDERS, compat(WOODEN_LADDERS_IN_VILLAGES));
-		builder.accept(SCRUBLAND_VILLAGE_BOOKSHELVES, compat(WOODEN_BOOKSHELVES_IN_VILLAGES));
-		builder.accept(SCRUBLAND_VILLAGE_CHESTS, compat(WOODEN_CHESTS_IN_VILLAGES));
+		builder.accept(SCRUBLAND_VILLAGE_LADDERS, compat(Atmospheric.MOD_ID, WOODEN_LADDERS_IN_VILLAGES));
+		builder.accept(SCRUBLAND_VILLAGE_BOOKSHELVES, compat(Atmospheric.MOD_ID, WOODEN_BOOKSHELVES_IN_VILLAGES));
+		builder.accept(SCRUBLAND_VILLAGE_CHESTS, compat(Atmospheric.MOD_ID, WOODEN_CHESTS_IN_VILLAGES));
 	}
 
 	private static ResourceKey<StructureRepaletterEntry> create(String name) {
