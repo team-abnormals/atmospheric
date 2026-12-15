@@ -166,6 +166,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, ROSEWOOD, ROSEWOOD_LOG);
 		woodFromLogs(output, STRIPPED_ROSEWOOD, STRIPPED_ROSEWOOD_LOG);
 		hangingSign(output, ROSEWOOD_HANGING_SIGNS.getFirst(), STRIPPED_ROSEWOOD_LOG);
+		cabinet(output, ROSEWOOD_CABINET, ROSEWOOD_SLAB, ROSEWOOD_TRAPDOOR);
+		shelf(output, ROSEWOOD_SHELF, STRIPPED_ROSEWOOD_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.ROSEWOOD);
 		WoodworksRecipeProvider.baseRecipes(output, ROSEWOOD_PLANKS, ROSEWOOD_SLAB, ROSEWOOD_BOARDS, ROSEWOOD_BOOKSHELF, CHISELED_ROSEWOOD_BOOKSHELF, ROSEWOOD_LADDER, ROSEWOOD_BEEHIVE, ROSEWOOD_CHEST, TRAPPED_ROSEWOOD_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.ROSEWOOD_PLANKS_FAMILY, AtmosphericItemTags.ROSEWOOD_LOGS, ROSEWOOD_BOARDS, ROSEWOOD_LADDER, Atmospheric.MOD_ID);
@@ -179,6 +181,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, MORADO_WOOD, MORADO_LOG);
 		woodFromLogs(output, STRIPPED_MORADO_WOOD, STRIPPED_MORADO_LOG);
 		hangingSign(output, MORADO_HANGING_SIGNS.getFirst(), STRIPPED_MORADO_LOG);
+		cabinet(output, MORADO_CABINET, MORADO_SLAB, MORADO_TRAPDOOR);
+		shelf(output, MORADO_SHELF, STRIPPED_MORADO_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.MORADO);
 		WoodworksRecipeProvider.baseRecipes(output, MORADO_PLANKS, MORADO_SLAB, MORADO_BOARDS, MORADO_BOOKSHELF, CHISELED_MORADO_BOOKSHELF, MORADO_LADDER, MORADO_BEEHIVE, MORADO_CHEST, TRAPPED_MORADO_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.MORADO_PLANKS_FAMILY, AtmosphericItemTags.MORADO_LOGS, MORADO_BOARDS, MORADO_LADDER, Atmospheric.MOD_ID);
@@ -190,6 +194,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, YUCCA_WOOD, YUCCA_LOG);
 		woodFromLogs(output, STRIPPED_YUCCA_WOOD, STRIPPED_YUCCA_LOG);
 		hangingSign(output, YUCCA_HANGING_SIGNS.getFirst(), STRIPPED_YUCCA_LOG);
+		cabinet(output, YUCCA_CABINET, YUCCA_SLAB, YUCCA_TRAPDOOR);
+		shelf(output, YUCCA_SHELF, STRIPPED_YUCCA_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.YUCCA);
 		WoodworksRecipeProvider.baseRecipes(output, YUCCA_PLANKS, YUCCA_SLAB, YUCCA_BOARDS, YUCCA_BOOKSHELF, CHISELED_YUCCA_BOOKSHELF, YUCCA_LADDER, YUCCA_BEEHIVE, YUCCA_CHEST, TRAPPED_YUCCA_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.YUCCA_PLANKS_FAMILY, AtmosphericItemTags.YUCCA_LOGS, YUCCA_BOARDS, YUCCA_LADDER, Atmospheric.MOD_ID);
@@ -209,6 +215,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, WATCHFUL_ASPEN_WOOD, WATCHFUL_ASPEN_LOG);
 		woodFromLogs(output, CRUSTOSE_WOOD, CRUSTOSE_LOG);
 		hangingSign(output, ASPEN_HANGING_SIGNS.getFirst(), STRIPPED_ASPEN_LOG);
+		cabinet(output, ASPEN_CABINET, ASPEN_SLAB, ASPEN_TRAPDOOR);
+		shelf(output, ASPEN_SHELF, STRIPPED_ASPEN_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.ASPEN);
 		WoodworksRecipeProvider.baseRecipes(output, ASPEN_PLANKS, ASPEN_SLAB, ASPEN_BOARDS, ASPEN_BOOKSHELF, CHISELED_ASPEN_BOOKSHELF, ASPEN_LADDER, ASPEN_BEEHIVE, ASPEN_CHEST, TRAPPED_ASPEN_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.ASPEN_PLANKS_FAMILY, AtmosphericItemTags.ASPEN_LOGS, ASPEN_BOARDS, ASPEN_LADDER, Atmospheric.MOD_ID);
@@ -220,6 +228,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, LAUREL_WOOD, LAUREL_LOG);
 		woodFromLogs(output, STRIPPED_LAUREL_WOOD, STRIPPED_LAUREL_LOG);
 		hangingSign(output, LAUREL_HANGING_SIGNS.getFirst(), STRIPPED_LAUREL_LOG);
+		cabinet(output, LAUREL_CABINET, LAUREL_SLAB, LAUREL_TRAPDOOR);
+		shelf(output, LAUREL_SHELF, STRIPPED_LAUREL_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.LAUREL);
 		WoodworksRecipeProvider.baseRecipes(output, LAUREL_PLANKS, LAUREL_SLAB, LAUREL_BOARDS, LAUREL_BOOKSHELF, CHISELED_LAUREL_BOOKSHELF, LAUREL_LADDER, LAUREL_BEEHIVE, LAUREL_CHEST, TRAPPED_LAUREL_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.LAUREL_PLANKS_FAMILY, AtmosphericItemTags.LAUREL_LOGS, LAUREL_BOARDS, LAUREL_LADDER, Atmospheric.MOD_ID);
@@ -231,6 +241,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, KOUSA_WOOD, KOUSA_LOG);
 		woodFromLogs(output, STRIPPED_KOUSA_WOOD, STRIPPED_KOUSA_LOG);
 		hangingSign(output, KOUSA_HANGING_SIGNS.getFirst(), STRIPPED_KOUSA_LOG);
+		cabinet(output, KOUSA_CABINET, KOUSA_SLAB, KOUSA_TRAPDOOR);
+		shelf(output, KOUSA_SHELF, STRIPPED_KOUSA_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.KOUSA);
 		WoodworksRecipeProvider.baseRecipes(output, KOUSA_PLANKS, KOUSA_SLAB, KOUSA_BOARDS, KOUSA_BOOKSHELF, CHISELED_KOUSA_BOOKSHELF, KOUSA_LADDER, KOUSA_BEEHIVE, KOUSA_CHEST, TRAPPED_KOUSA_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.KOUSA_PLANKS_FAMILY, AtmosphericItemTags.KOUSA_LOGS, KOUSA_BOARDS, KOUSA_LADDER, Atmospheric.MOD_ID);
@@ -259,6 +271,8 @@ public class AtmosphericRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, GRIMWOOD, GRIMWOOD_LOG);
 		woodFromLogs(output, STRIPPED_GRIMWOOD, STRIPPED_GRIMWOOD_LOG);
 		hangingSign(output, GRIMWOOD_HANGING_SIGNS.getFirst(), STRIPPED_GRIMWOOD_LOG);
+		cabinet(output, GRIMWOOD_CABINET, GRIMWOOD_SLAB, GRIMWOOD_TRAPDOOR);
+		shelf(output, GRIMWOOD_SHELF, STRIPPED_GRIMWOOD_LOG);
 		BoatloadRecipeProvider.boatRecipes(output, AtmosphericBoatTypes.GRIMWOOD);
 		WoodworksRecipeProvider.baseRecipes(output, GRIMWOOD_PLANKS, GRIMWOOD_SLAB, GRIMWOOD_BOARDS, GRIMWOOD_BOOKSHELF, CHISELED_GRIMWOOD_BOOKSHELF, GRIMWOOD_LADDER, GRIMWOOD_BEEHIVE, GRIMWOOD_CHEST, TRAPPED_GRIMWOOD_CHEST, Atmospheric.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AtmosphericBlockFamilies.GRIMWOOD_PLANKS_FAMILY, AtmosphericItemTags.GRIMWOOD_LOGS, GRIMWOOD_BOARDS, GRIMWOOD_LADDER, Atmospheric.MOD_ID);
