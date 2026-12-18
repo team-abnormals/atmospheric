@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 import static com.teamabnormals.atmospheric.core.registry.AtmosphericBlocks.*;
 
-@EventBusSubscriber(modid = Atmospheric.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Atmospheric.MOD_ID, value = Dist.CLIENT)
 public class AtmosphericClientCompat {
 
 	public static void registerCompat() {
